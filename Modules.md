@@ -6,4 +6,4 @@ Modules "building blocks" that integrate with Disgo implement the interface ISer
 	IsRunning() bool
 	Register(listener *net.Listener)
 	Go(waitGroup *sync.WaitGroup)
-}
+    }
