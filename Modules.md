@@ -8,6 +8,7 @@ type IService interface {
     Register(listener *net.Listener)
     Go(waitGroup *sync.WaitGroup)
 }
+~~~
 
 - Name() returns the name of the service
 - IsRunning() returns if the service is still running.
