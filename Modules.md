@@ -1,4 +1,4 @@
-Modules "building blocks" that integrate with Dispatch's Disgo 
+Modules "building blocks" that integrate with Disgo implement the interface IService located in the disgo_commons repository. 
 
 
 // IService
