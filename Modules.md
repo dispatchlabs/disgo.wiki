@@ -1,6 +1,6 @@
 Modules "building blocks" that integrate with Disgo implement the interface IService located in the [disgo_commons](https://github.com/dispatchlabs/disgo_commons repository. 
 
-- IService
+# IService
 ~~~
 type IService interface {
     Name() string
@@ -9,8 +9,8 @@ type IService interface {
     Go(waitGroup *sync.WaitGroup)
 }
 
-Name() returns the name of the service
-IsRunning() returns if the service is still running.
-Register(listener *net.Listener) allows for the service to register GRPC server on an existing listening port.
-Go(waitGroup *sync.WaitGroup) the main entry point of the service.
+- Name() returns the name of the service
+- IsRunning() returns if the service is still running.
+- Register(listener *net.Listener) allows for the service to register GRPC server on an existing listening port.
+- Go(waitGroup *sync.WaitGroup) the main entry point of the service.
 
