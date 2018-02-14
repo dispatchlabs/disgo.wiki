@@ -22,7 +22,7 @@ Disgo is still in Testnet Alpha development. We are an open-source project and e
 If you're not a developer, but still want to follow along, check out our [development blog](https://medium.com/dispatchlabs/tagged/development) for weekly updates.
 
 ## Modules
-The disgo repository is composed of several smaller "building block" modules [[Modules]]. The goal is to create usable components of common blockchain architectures, so future blockchain projects don't have to start from scratch.   
+The disgo repository is composed of several smaller "building block" [[modules]]. The goal is to create usable components of common blockchain architectures, so future blockchain projects don't have to start from scratch.   
 
 ### disGover
 
