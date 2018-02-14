@@ -31,6 +31,3 @@ The disgo repository is composed of several smaller "building block" modules. Th
 ### DAPoS
 
 The Dispatch protocol is built using a novel *Delegated Asynchronous Proof-of-Stake* consensus algorithm called DAPoS. The [dapos](https://github.com/dispatchlabs/dapos) repo is the modular implementation of the consensus implemented in Go. 
-
-## Installation
-tbd
