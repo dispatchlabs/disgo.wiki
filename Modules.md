@@ -2,7 +2,7 @@ Modules "building blocks" that integrate with Disgo by implementing the interfac
 
 # IService
 ~~~
-// Service
+// IService
 type IService interface {
     Name() string
     IsRunning() bool
