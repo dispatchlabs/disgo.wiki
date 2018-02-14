@@ -8,3 +8,9 @@ type IService interface {
     Register(listener *net.Listener)
     Go(waitGroup *sync.WaitGroup)
 }
+
+Name() returns the name of the service
+IsRunning() returns if the service is still running.
+Register(listener *net.Listener) allows for the service to register GRPC server on an existing listening port.
+Go(waitGroup *sync.WaitGroup) the main entry point of the service.
+
