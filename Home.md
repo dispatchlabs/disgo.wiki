@@ -24,6 +24,8 @@ If you're not a developer, but still want to follow along, check out our [develo
 ## Modules
 The disgo repository is composed of several smaller "building block" [[modules]]. The goal is to create usable components of common blockchain architectures, so future blockchain projects don't have to start from scratch.   
 
+## Commons
+
 ### disGover
 
 [disGover](https://github.com/dispatchlabs/disgover) is our node discovery module. Built using libp2p, disgovery should solve the distributed system bootstrapping problem of finding other nodes in the network. Eventually we'll expand on this module to support the discovery of non-node entities, like artifacts.
