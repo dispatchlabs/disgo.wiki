@@ -1,3 +1,5 @@
+Modules "building blocks" that integrate with Dispatch's Disgo 
+
 
 // IService
 type IService interface {
