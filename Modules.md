@@ -6,7 +6,7 @@ Modules "building blocks" that integrate with Disgo by implementing the interfac
 type IService interface {
     Name() string
     IsRunning() bool
-    Register(listener *net.Listener)
+    RegisterGrpc(grpcServer *grpc.Server)
     Go(waitGroup *sync.WaitGroup)
 }
 ~~~
