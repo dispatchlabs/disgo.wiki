@@ -21,6 +21,16 @@ type IService interface {
 The following is a shell implementation of the DAPoS service:
 
 ~~~
+package core
+
+import (
+	"sync"
+	"google.golang.org/grpc"
+	"context"
+	"github.com/dispatchlabs/dapos/proto"
+	log "github.com/sirupsen/logrus"
+)
+
 // DAPoSService
 type DAPoSService struct {
 	running bool
@@ -69,4 +79,5 @@ func (daposService *DAPoSService) BroadcastTransaction(context.Context, *proto.T
 func (daposService *DAPoSService) ReceiveTransaction(context.Context, *proto.Transaction) (*proto.TransactionResponse, error) {
 	return nil, nil
 }
+
 ~~~
