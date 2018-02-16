@@ -18,7 +18,7 @@ type IService interface {
 
 
 # Sample Implementation:
-The following is a shell implementation of the DAPoS service [DAPoS service](https://github.com/dispatchlabs/dapos):
+The following is a shell implementation of the [DAPoS service](https://github.com/dispatchlabs/dapos):
 
 ~~~
 package core
