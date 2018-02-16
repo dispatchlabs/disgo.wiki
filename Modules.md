@@ -15,3 +15,58 @@ type IService interface {
 - IsRunning() returns if the service is still running
 - RegisterGrpc(listener *net.Listener) allows for the service to register GRPC server on an existing listening port
 - Go(waitGroup *sync.WaitGroup) is the main entry point of the service
+
+
+Sample DAPoS service implementation:
+
+~~~
+// DAPoSService
+type DAPoSService struct {
+	running bool
+}
+
+// NewDAPoSService
+func NewDAPoSService() *DAPoSService {
+	return &DAPoSService{
+		running: false,
+	}
+}
+
+// Init
+func (daposService *DAPoSService) Init() {
+	log.WithFields(log.Fields{
+		"method": "DAPoSService.Init",
+	}).Info("init...")
+}
+
+// Name
+func (daposService *DAPoSService) Name() string {
+	return "DAPoSService"
+}
+
+// IsRunning
+func (daposService *DAPoSService) IsRunning() bool {
+	return daposService.running
+}
+
+// Register
+func (daposService *DAPoSService) RegisterGrpc(grpcServer *grpc.Server) {
+	proto.RegisterDAPoSGrpcServer(grpcServer, daposService)
+}
+
+// Go
+func (daposService *DAPoSService) Go(waitGroup *sync.WaitGroup) {
+	daposService.running = true
+}
+
+// BroadcastTransaction
+func (daposService *DAPoSService) BroadcastTransaction(context.Context, *proto.Transaction) (*proto.TransactionResponse, error) {
+	return nil, nil
+}
+
+// ReceiveTransaction
+func (daposService *DAPoSService) ReceiveTransaction(context.Context, *proto.Transaction) (*proto.TransactionResponse, error) {
+	return nil, nil
+}
+~~~
+
