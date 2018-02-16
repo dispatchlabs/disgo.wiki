@@ -1,6 +1,6 @@
 Modules "building blocks" that integrate with Disgo by implementing the interface IService located in the [disgo_commons](https://github.com/dispatchlabs/disgo_commons) repo. 
 
-# IService
+# IService interface
 ~~~
 // IService
 type IService interface {
@@ -17,7 +17,8 @@ type IService interface {
 - Go(waitGroup *sync.WaitGroup) is the main entry point of the service
 
 
-Sample DAPoS service implementation:
+# Sample Implementation:
+The following is a shell implementation of the DAPoS service:
 
 ~~~
 // DAPoSService
@@ -69,4 +70,3 @@ func (daposService *DAPoSService) ReceiveTransaction(context.Context, *proto.Tra
 	return nil, nil
 }
 ~~~
-
