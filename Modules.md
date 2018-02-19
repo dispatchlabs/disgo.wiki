@@ -1,7 +1,7 @@
 Modules "building blocks" that integrate with Disgo are called services that implement the interface IService located in the [disgo_commons](https://github.com/dispatchlabs/disgo_commons) repo. 
 
 # IService interface
-~~~
+~~~go
 // IService
 type IService interface {
     Name() string
