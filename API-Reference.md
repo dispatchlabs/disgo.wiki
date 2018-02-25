@@ -63,3 +63,54 @@ curl 'http://localhost:1975/v1/wallet/aef26adf2dd6a622dbd9c66f34b4722b1c63524bba
 	}
 }
 ~~~
+
+#### Transaction
+This is an object representing your Disgo transfer of tokens. You can create a transaction or retrieve them.
+
+#### The transaction object
+| Attribute | Type    | Description                                |
+| --------- |:-------:| :----------------------------------------: |
+| id        |string   | Unique identifier for the object.          |
+| hash      |string   | SHA3 hash of the object.                   |
+| to        |string   | Address of where to transfer the tokens    |
+| from      |string   | Address of from where the tokens came from |
+| value     |number   | Number of tokens to transfer               |
+| time      |string   | Time of the transfer formatted [ISO 1806](https://en.wikipedia.org/wiki/ISO_8601) |
+
+#### Create wallet account object
+
+#### Example request
+```shell
+curl -X POST -d '{}' 'http://localhost:1975/v1/wallet'
+```
+
+#### Example response
+```javascript
+{
+	"status": "OK",
+	"walletAccount": {
+		"id": "ID",
+		"address": "aef26adf2dd6a622dbd9c66f34b4722b1c63524b",
+		"balance": 0
+	}
+}
+```
+
+#### Retrieve wallet account object
+
+#### Example request
+```shell
+curl 'http://localhost:1975/v1/wallet/aef26adf2dd6a622dbd9c66f34b4722b1c63524bba9dd3d11394c4bcdd7eaf86'
+```
+
+#### Example response
+~~~javascript
+{
+	"status": "OK",
+	"walletAccount": {
+		"id": "ID",
+		"address": "aef26adf2dd6a622dbd9c66f34b4722b1c63524b",
+		"balance": 0
+	}
+}
+~~~
