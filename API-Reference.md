@@ -4,7 +4,7 @@ The Disgo API is organized around [REST](https://en.wikipedia.org/wiki/Represent
 Disgo uses conventional HTTP response codes to indicate the success or failure of an API request. In general, codes in the 2xx range indicate success, codes in the 4xx range indicate an error that failed given the information provided, and codes in the 5xx range indicate an error with Stripe's servers (these are rare).
 Not all errors map cleanly onto HTTP response codes, however. When a request is valid but does not complete successfully, we return a 402 error code.
 
-HTTP status code summary
+#### HTTP status code summary
 200 - OK	Everything worked as expected.
 400 - Bad Request	The request was unacceptable, often due to missing a required parameter.
 401 - Unauthorized	No valid API key provided.
