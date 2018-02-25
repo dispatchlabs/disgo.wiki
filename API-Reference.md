@@ -5,9 +5,9 @@ Disgo uses conventional HTTP response codes to indicate the success or failure o
 Not all errors map cleanly onto HTTP response codes, however. When a request is valid but does not complete successfully, we return a 402 error code.
 
 #### HTTP Status Code Summary
-| Code          | Are           | Cool  |
-| ------------- |:-------------:| -----:|
-200 - OK - Everything worked as expected.
+| Status Code   | Summary           | 
+| ------------- |:-------------:| 
+200 - OK        |Everything worked as expected.
 400 - Bad Request - The request was unacceptable, often due to missing a required parameter.
 401 - Unauthorized No valid API key provided.
 402 - Request Failed	The parameters were valid but the request failed.
