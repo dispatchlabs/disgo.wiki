@@ -33,5 +33,11 @@ curl -X POST -d '{}' 'http://localhost:1975/v1/wallet'
 
 #### Example response
 ~~~javascript
-{"status":"OK","walletAccount":{"id":"ID","address":"3a9b08a4c2d67fd2e618081ab9008beb917c087f"}}
+{
+	"status": "OK",
+	"walletAccount": {
+		"id": "ID",
+		"address": "3a9b08a4c2d67fd2e618081ab9008beb917c087f"
+	}
+}
 ~~~
