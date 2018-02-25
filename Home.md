@@ -19,6 +19,10 @@ The best place to begin with understanding Dispatch is [the whitepaper](https://
 
 Disgo is still in Testnet Alpha development. We are an open-source project and encourage community contribution! We're excited to talk to developers and will happily help curious engineers get aquatinted with the code base. Curious minds are encouraged to email us at zane@dispatchlabs.io 
 
+# API
+
+The Disgo API is organized around [REST](https://en.wikipedia.org/wiki/Representational_state_transfer.  
+
 If you're not a developer, but still want to follow along, check out our [development blog](https://medium.com/dispatchlabs/tagged/development) for weekly updates.
 
 ### Modules
