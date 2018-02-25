@@ -21,7 +21,7 @@ Disgo is still in Testnet Alpha development. We are an open-source project and e
 
 # API
 
-The Disgo API is organized around [REST](https://en.wikipedia.org/wiki/Representational_state_transfer.  
+The Disgo API is organized around [REST](https://en.wikipedia.org/wiki/Representational_state_transfer). Our API has predictable, resource-oriented URLs, and uses HTTP response codes to indicate API errors. To learn more about our API visit out API Reference 
 
 If you're not a developer, but still want to follow along, check out our [development blog](https://medium.com/dispatchlabs/tagged/development) for weekly updates.
 
