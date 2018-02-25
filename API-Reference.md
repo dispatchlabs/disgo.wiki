@@ -75,42 +75,52 @@ This is an object representing your Disgo transfer of tokens. You can create a t
 | to        |string   | Address of where to transfer the tokens    |
 | from      |string   | Address of from where the tokens came from |
 | value     |number   | Number of tokens to transfer               |
-| time      |string   | Time of the transfer formatted [ISO 1806](https://en.wikipedia.org/wiki/ISO_8601) |
+| time      |string   | Time of the transfer formatted in [ISO 1806](https://en.wikipedia.org/wiki/ISO_8601) |
 
-#### Create wallet account object
+#### Create transaction object
 
 #### Example request
 ```shell
-curl -X POST -d '{}' 'http://localhost:1975/v1/wallet'
+curl -X POST -d '{"from": "123f681646d4a755815f9cb19e1acc8565a0c2ac", "to": "553f681646d4a755815f9cb19e1acc8533a0c2ac", "value": 1}' 'http://localhost:1975/v1/transactions'
 ```
 
 #### Example response
 ```javascript
 {
 	"status": "OK",
-	"walletAccount": {
-		"id": "ID",
-		"address": "aef26adf2dd6a622dbd9c66f34b4722b1c63524b",
-		"balance": 0
+	"transaction": {
+		"hash": "603378477301a29ecb064bc5c806458b10bc4ef4b531b519fc9123ba07d02c6d",
+		"from": "123f681646d4a755815f9cb19e1acc8565a0c2ac",
+		"to": "553f681646d4a755815f9cb19e1acc8533a0c2ac",
+		"value": 1,
+		"time": "2018-02-25T11:40:23.367223-08:00"
 	}
 }
 ```
 
-#### Retrieve wallet account object
+#### Retrieve transactions objects
 
 #### Example request
 ```shell
-curl 'http://localhost:1975/v1/wallet/aef26adf2dd6a622dbd9c66f34b4722b1c63524bba9dd3d11394c4bcdd7eaf86'
+curl 'http://localhost:1975/v1/transactions/123f681646d4a755815f9cb19e1acc8565a0c2ac'
 ```
 
 #### Example response
 ~~~javascript
 {
 	"status": "OK",
-	"walletAccount": {
-		"id": "ID",
-		"address": "aef26adf2dd6a622dbd9c66f34b4722b1c63524b",
-		"balance": 0
-	}
+	"transactions": [{
+		"hash": "34962196b64999109c60701c5200ce4bae1f7b986fb38eb9518816584de637fe",
+		"from": "123f681646d4a755815f9cb19e1acc8565a0c2ac",
+		"to": "cc3f682246d4a755833f9cb19e1acc8565a0c2ba",
+		"value": 2,
+		"time": "2018-02-25T11:41:28.288582-08:00"
+	}, {
+		"hash": "f6c1270ccb2986ed582d1d46a850e68771184827814f733d4267ae514a7f0058",
+		"from": "123f681646d4a755815f9cb19e1acc8565a0c2ac",
+		"to": "cc3f682246d4a755833f9cb19e1acc8565a0c2ba",
+		"value": 4,
+		"time": "2018-02-25T11:41:28.288587-08:00"
+	}]
 }
 ~~~
