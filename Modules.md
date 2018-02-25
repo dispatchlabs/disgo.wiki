@@ -38,13 +38,6 @@ func NewDAPoSService() *DAPoSService {
 	}
 }
 
-// Init
-func (daposService *DAPoSService) Init() {
-	log.WithFields(log.Fields{
-		"method": "DAPoSService.Init",
-	}).Info("init...")
-}
-
 // Name
 func (daposService *DAPoSService) Name() string {
 	return "DAPoSService"
