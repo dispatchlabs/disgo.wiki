@@ -29,7 +29,9 @@ This is an object representing your Disgo wallet account comprising of your addr
 #### Create wallet account object
 
 #### Example request
+```shell
 curl -X POST -d '{}' 'http://localhost:1975/v1/wallet'
+```
 
 #### Example response
 ~~~javascript
