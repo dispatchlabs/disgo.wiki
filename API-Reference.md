@@ -23,5 +23,4 @@ This is an object representing your Disgo wallet account comprised of your addre
 
 ++ATTRIBUTES
 ============= 
-
-
+ <span style="color:blue">some *blue* text</span>
