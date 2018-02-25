@@ -22,5 +22,6 @@ This is an object representing your Disgo wallet account comprised of your addre
 #### The Wallet Account Object
 
 #### ATTRIBUTES
-============= 
+=============--
+
 id 'string'
