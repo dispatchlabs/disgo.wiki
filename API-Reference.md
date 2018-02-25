@@ -19,7 +19,8 @@ Not all errors map cleanly onto HTTP response codes, however. When a request is 
 #### Wallet Account
 This is an object representing your Disgo wallet account comprised of your address and balance. You can create a wallet account or retrieve it.
 
-#### The Wallet Account Attributes
-id string
-
-
+#### The Wallet Account Object
+| Attribute | Type    | 
+| --------- |:-------:| 
+| id        |string   |
+| address   |string   |
