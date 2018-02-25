@@ -17,7 +17,7 @@ Not all errors map cleanly onto HTTP response codes, however. When a request is 
 500, 502, 503, 504 -    |Server Errors	Something went wrong on Disgo's end. (These are rare.)
 
 #### Wallet Account
-This is an object representing your Disgo wallet account comprised of your address and balance. You can create a wallet account or retrieve it.
+This is an object representing your Disgo wallet account comprising of your address and balance. You can create a wallet account or retrieve it.
 
 #### The wallet account object
 | Attribute | Type    | Description                          |
