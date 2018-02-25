@@ -15,3 +15,5 @@ Not all errors map cleanly onto HTTP response codes, however. When a request is 
 409 - Conflict	        |The request conflicts with another request 
 429 - Too Many Requests |Too many requests hit the API too quickly. We recommend an exponential backoff of your requests.
 500, 502, 503, 504 -    |Server Errors	Something went wrong on Disgo's end. (These are rare.)
+
+#### Wallet Account
