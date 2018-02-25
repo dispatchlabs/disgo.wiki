@@ -34,15 +34,16 @@ curl -X POST -d '{}' 'http://localhost:1975/v1/wallet'
 ```
 
 #### Example response
-~~~javascript
+```javascript
 {
 	"status": "OK",
 	"walletAccount": {
 		"id": "ID",
-		"address": "3a9b08a4c2d67fd2e618081ab9008beb917c087f"
+		"address": "aef26adf2dd6a622dbd9c66f34b4722b1c63524b",
+		"balance": 0
 	}
 }
-~~~
+```
 
 #### Retrieve wallet account object
 
@@ -55,7 +56,8 @@ curl 'http://localhost:1975/v1/wallet/aef26adf2dd6a622dbd9c66f34b4722b1c63524bba
 	"status": "OK",
 	"walletAccount": {
 		"id": "ID",
-		"address": "aef26adf2dd6a622dbd9c66f34b4722b1c63524b"
+		"address": "aef26adf2dd6a622dbd9c66f34b4722b1c63524b",
+		"balance": 0
 	}
 }
 ~~~
