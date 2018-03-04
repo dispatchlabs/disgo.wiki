@@ -6,13 +6,13 @@ Boogie down with Dispatch Labs as we build **disgo**, the initial Golang impleme
 
 The best place to begin with understanding Dispatch is [the whitepaper](https://dispatchlabs.attach.io/rJoHHA0Ez), but we'll give some cliffs notes here. The Dispatch protocol is built with 3 core principals in mind:
 
-- Dispatch protocol is scalable.
+- Dispatch is scalable.
 	> Using our own DAPoS consensus, we can achieve high transaction throughput, with no transaction fees
 
-- Dispatch Labs is backwards-compatible with Ethereum smart-contracts and the **EVM**.
+- Dispatch is backwards-compatible with Ethereum smart-contracts and the **EVM**.
 	> By using a modified version of the EVM, Dispatch the Dispatch protocol is compatible with most Dapps currently under development
 	
-- Dispatch Labs  handles lots data.
+- Dispatch handles lots data.
 	> Most business logic involves data too big to fit in a shared ledger. We extend the functionality of Ethereum smart-contracts to support accessing big off-chain data we call *artifacts*
 
 # Development
