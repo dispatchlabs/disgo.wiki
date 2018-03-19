@@ -16,53 +16,21 @@ Not all errors map cleanly onto HTTP response codes, however. When a request is 
 429 - Too Many Requests |Too many requests hit the API too quickly. We recommend an exponential backoff of your requests.
 500, 502, 503, 504 -    |Server Errors	Something went wrong on Disgo's end. (These are rare.)
 
-#### Wallet Account
-This is an object representing your Disgo wallet account comprising of your address and balance. You can create a wallet account or retrieve it.
-
-#### The wallet account object
-| Attribute | Type    | Description                          |
-| --------- |:-------:| :----------------------------------: |
-| id        |string   | Unique identifier for the object.    |
-| address   |string   | Address of the object                |
-| balance   |number   | Balance of the object                |
-
-#### Create wallet account object
+#### Retrieve Balance
+This endpoint retrieves the balance of the provided address.
 
 #### Example request
 ```shell
-curl -X POST -d '{}' 'http://localhost:1975/v1/wallet'
+curl 'http://localhost:1975/v1/balance/7777f2b40aacbef5a5127f65418dc5f951280833'
 ```
 
 #### Example response
 ```javascript
 {
 	"status": "OK",
-	"walletAccount": {
-		"id": "ID",
-		"address": "aef26adf2dd6a622dbd9c66f34b4722b1c63524b",
-		"balance": 0
-	}
+	"balance": 10000
 }
 ```
-
-#### Retrieve wallet account object
-
-#### Example request
-```shell
-curl 'http://localhost:1975/v1/wallet/aef26adf2dd6a622dbd9c66f34b4722b1c63524bba9dd3d11394c4bcdd7eaf86'
-```
-
-#### Example response
-~~~javascript
-{
-	"status": "OK",
-	"walletAccount": {
-		"id": "ID",
-		"address": "aef26adf2dd6a622dbd9c66f34b4722b1c63524b",
-		"balance": 0
-	}
-}
-~~~
 
 #### Transaction
 This is an object representing your Disgo transfer of tokens. You can create a transaction or retrieve them.
@@ -70,7 +38,8 @@ This is an object representing your Disgo transfer of tokens. You can create a t
 #### The transaction object
 | Attribute | Type    | Description                                |
 | --------- |:-------:| :----------------------------------------: |
-| id        |string   | Unique identifier for the object.          |
+| id        |string   | Unique identifier for the object           |
+| type      |number.  | The type of the transaction                |
 | hash      |string   | SHA3 hash of the object.                   |
 | to        |string   | Address of where to transfer the tokens    |
 | from      |string   | Address of from where the tokens came from |
@@ -81,7 +50,7 @@ This is an object representing your Disgo transfer of tokens. You can create a t
 
 #### Example request
 ```shell
-curl -X POST -d '{"from": "123f681646d4a755815f9cb19e1acc8565a0c2ac", "to": "553f681646d4a755815f9cb19e1acc8533a0c2ac", "value": 1}' 'http://localhost:1975/v1/transactions'
+curl -X POST -d '{"hash":"5abdb41f762ca24f1915fc217b70f59b9c164d96eaee36f2265df339b4fcceb0","from":"7777f2b40aacbef5a5127f65418dc5f951280833","to":"c296220327589dc04e6ee01bf16563f0f53895bb","value":100,"time":"2018-03-16T15:29:04.287216-07:00","signature":"38fbce7db5d744700cd3deb9162d6783e4fee32039d7bb0210d27e316fa69f3e5a965fa6a8ff1bc8d1f3dac793277e2321a0425d5deab7278bdcb61cc9f9537a00"}' 'http://localhost:1975/v1/transactions'
 ```
 
 #### Example response
@@ -90,6 +59,7 @@ curl -X POST -d '{"from": "123f681646d4a755815f9cb19e1acc8565a0c2ac", "to": "553
 	"status": "OK",
 	"transaction": {
 		"hash": "603378477301a29ecb064bc5c806458b10bc4ef4b531b519fc9123ba07d02c6d",
+                "type": 0,
 		"from": "123f681646d4a755815f9cb19e1acc8565a0c2ac",
 		"to": "553f681646d4a755815f9cb19e1acc8533a0c2ac",
 		"value": 1,
@@ -111,12 +81,14 @@ curl 'http://localhost:1975/v1/transactions/123f681646d4a755815f9cb19e1acc8565a0
 	"status": "OK",
 	"transactions": [{
 		"hash": "34962196b64999109c60701c5200ce4bae1f7b986fb38eb9518816584de637fe",
+                "type": 0,
 		"from": "123f681646d4a755815f9cb19e1acc8565a0c2ac",
 		"to": "cc3f682246d4a755833f9cb19e1acc8565a0c2ba",
 		"value": 2,
 		"time": "2018-02-25T11:41:28.288582-08:00"
 	}, {
 		"hash": "f6c1270ccb2986ed582d1d46a850e68771184827814f733d4267ae514a7f0058",
+                "type": 0,
 		"from": "123f681646d4a755815f9cb19e1acc8565a0c2ac",
 		"to": "cc3f682246d4a755833f9cb19e1acc8565a0c2ba",
 		"value": 4,
