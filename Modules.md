@@ -4,13 +4,11 @@ Modules "building blocks" that integrate with Disgo are called services that imp
 ~~~go
 // IService
 type IService interface {
-    Name() string
     IsRunning() bool
     Go(waitGroup *sync.WaitGroup)
 }
 ~~~
 
-- Name() returns the name of the service
 - IsRunning() returns if the service is still running
 - Go(waitGroup *sync.WaitGroup) is the main entry point of the service
 
@@ -36,11 +34,6 @@ func NewDAPoSService() *DAPoSService {
 	return &DAPoSService{
 		running: false,
 	}
-}
-
-// Name
-func (daposService *DAPoSService) Name() string {
-	return "DAPoSService"
 }
 
 // IsRunning
