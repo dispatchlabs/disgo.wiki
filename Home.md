@@ -109,6 +109,27 @@ VS Code
 
 First, this is section is only for the Alpha release as the Election cycle for Delegates has not yet been completed.
 
-- Setup a Disgo Node - see `Setting up a Disgo Node` above
+- Setup a Disgo Node - see `Setting up a the Disgo Node` above
 
+- If you are updating your previous Node, please remove `config/config.json` and save your changes.  A new `config/config.json` will be generated and then you will be able to put your changes back in. 
+
+- In this section of the Json 
+
+` "IsDelegate": false,
+  "SeedList": [
+    "35.230.30.125"
+  ],
+  "DaposDelegates": [
+    "test-net-delegate-1",
+    "test-net-delegate-2",
+    "test-net-delegate-3",
+    "test-net-delegate-4"
+  ],
+  "NodeId": "",`
+
+- Create a NodeId for your machine, name it
+- Set IsDelegate to true
+- DO NOT name your Delegate the same name as one of the DaposDelegates
+
+- Restart your node.  Its now a Delegate
 
