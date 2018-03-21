@@ -115,21 +115,15 @@ First, this is section is only for the Alpha release as the Election cycle for D
 
 - In this section of the Json 
 
-` "IsDelegate": false,
-  "SeedList": [
-    "35.230.30.125"
-  ],
-  "DaposDelegates": [
+- ` "IsDelegate": false` - Set this to "true"
+- `"DaposDelegates": [
     "test-net-delegate-1",
     "test-net-delegate-2",
     "test-net-delegate-3",
     "test-net-delegate-4"
-  ],
-  "NodeId": ""`
+  ],`  - This is for reference `
 
-- Create a NodeId for your machine, name it
-- Set IsDelegate to true
-- DO NOT name your Delegate the same name as one of the DaposDelegates
+`  "NodeId": ""` - Set your NodeId to a unique name.  Do NOT use a name from the DaposDelegates list above
 
 - Restart your node.  Its now a Delegate
 
