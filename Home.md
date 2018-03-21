@@ -115,7 +115,7 @@ First, this is section is only for the Alpha release as the Election cycle for D
 
 - In this section of the Json 
 
-` "IsDelegate": false,
+ "IsDelegate": false,
   "SeedList": [
     "35.230.30.125"
   ],
@@ -125,7 +125,7 @@ First, this is section is only for the Alpha release as the Election cycle for D
     "test-net-delegate-3",
     "test-net-delegate-4"
   ],
-  "NodeId": "",`
+  "NodeId": ""
 
 - Create a NodeId for your machine, name it
 - Set IsDelegate to true
