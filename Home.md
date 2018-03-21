@@ -38,7 +38,7 @@ The disgo repository is composed of several smaller "building block" [[modules]]
 
 The Dispatch protocol is built using a novel *Delegated Asynchronous Proof-of-Stake* consensus algorithm called DAPoS. The [dapos](https://github.com/dispatchlabs/dapos) repo is the modular implementation of the consensus implemented in Go. 
 
-### Setting up the Disgo Node
+## Setting up the Disgo Node
 
 ### ![](https://storage.googleapis.com/material-icons/external-assets/v4/icons/svg/ic_info_outline_black_24px.svg) This is the Dispatch Node
 __Run this code to be part of the best business enabling, open-source chain on the planet. Period.__
@@ -104,4 +104,11 @@ WantedBy=multi-user.target
 VS Code
 - `mkdir .vscode`
 - `cp helpers-files/vscode-launch.json .vscode/launch.json`
+
+## Migrating a Disgo Node to become a Delegate
+
+First, this is section is only for the Alpha release as the Election cycle for Delegates has not yet been completed.
+
+- Setup a Disgo Node - see `Setting up a Disgo Node` above
+
 
