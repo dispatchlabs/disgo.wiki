@@ -123,7 +123,7 @@ First, this is section is only for the Alpha release as the Election cycle for D
     "test-net-delegate-4"
   ],`  - This is for reference `
 
-`  "NodeId": ""` - Set your NodeId to a unique name.  Do NOT use a name from the DaposDelegates list above
+``  "NodeId": ""` - Set your NodeId to a unique name.  Do NOT use a name from the DaposDelegates list above
 
 - Restart your node.  Its now a Delegate
 
