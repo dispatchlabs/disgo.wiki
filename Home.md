@@ -75,7 +75,7 @@ disGover is our node discovery module. Built using libp2p, disgovery should solv
 The Dispatch protocol is built using a novel *Delegated Asynchronous Proof-of-Stake* consensus algorithm called DAPoS. The [dapos](https://github.com/dispatchlabs/disgo/dapos) repo is the modular implementation of the consensus implemented in Go. 
 
 <a name="DVM"></a>
-#### [DAPoS](https://github.com/dispatchlabs/disgo/wiki/DVM)
+#### [DVM](https://github.com/dispatchlabs/disgo/wiki/DVM)
 The [DVM](https://github.com/dispatchlabs/disgo/dvm)(Dispatch Virtual Machine) handles our state and transaction execution. It is backwards compatible with the EVM(Ethereum Virtual Machine).
 
 
