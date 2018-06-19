@@ -61,18 +61,23 @@ The Disgo API is organized around [REST](https://en.wikipedia.org/wiki/Represent
 The disgo repository is composed of several smaller "building block" [[modules]]. The goal is to create usable components of common blockchain architectures, so future blockchain projects don't have to start from scratch.   
 
 <a name="commons"></a>
-#### [Commons](https://github.com/dispatchlabs/commons/wiki)
+#### [Commons](https://github.com/dispatchlabs/disgo/wiki/Commons)
 commons contains the common code that multiple components depend on. All projects in the repositry depend on commons.
 
 <a name="disgover"></a>
-#### [DisGover](https://github.com/dispatchlabs/disgover/wiki)
+#### [DisGover](https://github.com/dispatchlabs/disgo/wiki/Disgover)
 
 disGover is our node discovery module. Built using libp2p, disgovery should solve the distributed system bootstrapping problem of finding other nodes in the network. Eventually, we'll expand on this module to support the discovery of non-node entities, like artifacts.
 
 <a name="dapos"></a>
-#### [DAPoS](https://github.com/dispatchlabs/dapos/wiki)
+#### [DAPoS](https://github.com/dispatchlabs/disgo/wiki/Dapos)
 
-The Dispatch protocol is built using a novel *Delegated Asynchronous Proof-of-Stake* consensus algorithm called DAPoS. The [dapos](https://github.com/dispatchlabs/dapos) repo is the modular implementation of the consensus implemented in Go. 
+The Dispatch protocol is built using a novel *Delegated Asynchronous Proof-of-Stake* consensus algorithm called DAPoS. The [dapos](https://github.com/dispatchlabs/disgo/dapos) repo is the modular implementation of the consensus implemented in Go. 
+
+<a name="DVM"></a>
+#### [DAPoS](https://github.com/dispatchlabs/disgo/wiki/DVM)
+The [DVM](https://github.com/dispatchlabs/disgo/dvm)(Dispatch Virtual Machine) handles our state and transaction execution. It is backwards compatible with the EVM(Ethereum Virtual Machine).
+
 
 <a name="design"></a>
 ## Design Approach
