@@ -36,16 +36,22 @@ curl 'http://localhost:1975/v1/balance/7777f2b40aacbef5a5127f65418dc5f951280833'
 This is an object representing your Disgo transfer of tokens. You can create a transaction or retrieve them.
 
 #### The transaction object
-| Attribute | Type    | Description                                |
-| --------- |:-------:| :----------------------------------------: |
-| id        |string   | Unique identifier for the object           |
-| type      |number.  | The type of the transaction                |
-| hash      |string   | SHA3 hash of the object.                   |
-| to        |string   | Address of where to transfer the tokens    |
-| from      |string   | Address of from where the tokens came from |
-| value     |number   | Number of tokens to transfer               |
-| time      |string   | Time of the transfer formatted in [ISO 1806](https://en.wikipedia.org/wiki/ISO_8601) |
-
+| Attribute | Type    | Description                                | Optional |
+| --------- |:-------:| :----------------------------------------: |:--------:|
+| hash      |string   | SHA3 hash of the object                    | NO       |
+| type      |number   | The type of the transaction                | NO       |
+| from      |string   | Address of from where the tokens came from | NO       |
+| to        |string   | Address of where to transfer the tokens    | YES      |
+| value     |number   | Number of tokens to transfer               | YES      |
+| code      |string   | Smart contract deployment code             | YES      |
+| abi       |string   | Smart contract guide                       | YES      |
+| method    |string   | Name of Method being called                | YES      |
+| params    |string   | Parameters for Method                      | YES      |
+| time      |string   | Time of the transfer formatted in [ISO 1806](https://en.wikipedia.org/wiki/ISO_8601) |NO|
+| Signature |string   | Hash owner's signature                     | NO       |
+| hertz     |number   | Amount of bandwidth to use                 | YES      |
+| fromName  |string   | From account nickname                      | YES      |
+| toName    |string   | To account nickname                        | YES      |
 #### Create transaction object
 
 #### Example request
