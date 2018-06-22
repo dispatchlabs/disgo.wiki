@@ -16,9 +16,13 @@ Not all errors map cleanly onto HTTP response codes, however. When a request is 
 429 - Too Many Requests |Too many requests hit the API too quickly. We recommend an exponential backoff of your requests.
 500, 502, 503, 504 -    |Server Errors	Something went wrong on Disgo's end. (These are rare.)
 
-#### Retrieve Balance
-This endpoint retrieves the balance of the provided address.
-
+#### Types of Request
+| Request | Description |
+| --------- |:------- |
+| RequestGetAccount | Get Account info |
+| RequestGetStatus | Get Transaction Status |
+| RequestNewTransaction | Send a New Transaction |
+| RequestGetTransactionsByToAddress | Get all transactions for an address|
 #### Example request
 ```shell
 curl 'http://localhost:1975/v1/balance/7777f2b40aacbef5a5127f65418dc5f951280833'
