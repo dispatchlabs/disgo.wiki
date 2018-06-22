@@ -83,7 +83,7 @@ curl -X POST -d '{"hash":"5abdb41f762ca24f1915fc217b70f59b9c164d96eaee36f2265df3
 	}
 }
 ```
-<a name="Reciept"></a>
+<a name="Receipt"></a>
 #### Checking on a transaction
 
 
