@@ -37,7 +37,7 @@ This is an object representing your Disgo transfer of tokens, deployment of smar
 
 #### The transaction object
 | Attribute | Type    | Description                                | Optional | Example |
-| --------- |:-------:| ----------------------------------------: |:--------:|:--------:|
+| --------- |:-------:|:----------------------------------------   |:--------:|:--------:|
 | hash      |string   | SHA3 hash of the object                    | NO       | "603378477301a29..." |
 | type      |number   | The type of the transaction                | NO       | 0 |
 | from      |string   | Address of from where the tokens came from | NO       | "7777f2b40aa..."|
