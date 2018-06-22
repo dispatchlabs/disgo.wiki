@@ -20,12 +20,12 @@ Not all errors map cleanly onto HTTP response codes, however. When a request is 
 | Request | Description |
 | --------- |:------- |
 | [RequestGetAccount](#Account) | Get Account info |
-| [RequestGetStatus] | Get Transaction Status |
 | [RequestNewTransaction](#Transaction) | Send a New Transaction |
+| [RequestGetStatus](#Receipt) | Get Transaction Status |
 | [RequestGetTransactionsByAddress](#Retrieve) | Get all transactions for an address|
 
 <a name="Account"></a>
-Retrieve Balance
+### Retrieve Balance
 This endpoint retrieves the balance of the provided address.
 
 #### Example request
@@ -83,6 +83,9 @@ curl -X POST -d '{"hash":"5abdb41f762ca24f1915fc217b70f59b9c164d96eaee36f2265df3
 	}
 }
 ```
+<a name="Reciept"></a>
+#### Checking on a transaction
+
 
 <a name="Retrieve"></a>
 #### Retrieve transactions objects
