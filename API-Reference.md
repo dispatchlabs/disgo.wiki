@@ -19,10 +19,15 @@ Not all errors map cleanly onto HTTP response codes, however. When a request is 
 #### Types of Request
 | Request | Description |
 | --------- |:------- |
-| RequestGetAccount | Get Account info |
+| [RequestGetAccount](#Account) | Get Account info |
 | RequestGetStatus | Get Transaction Status |
 | RequestNewTransaction | Send a New Transaction |
 | RequestGetTransactionsByToAddress | Get all transactions for an address|
+
+<a name="Account"></a>
+Retrieve Balance
+This endpoint retrieves the balance of the provided address.
+
 #### Example request
 ```shell
 curl 'http://localhost:1975/v1/balance/7777f2b40aacbef5a5127f65418dc5f951280833'
