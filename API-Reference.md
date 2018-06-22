@@ -36,9 +36,10 @@ curl 'http://localhost:1975/v1/balance/7777f2b40aacbef5a5127f65418dc5f951280833'
 This is an object representing your Disgo transfer of tokens. You can create a transaction or retrieve them.
 
 #### The transaction object
-| Attribute | Type    | Description                                | Optional |
-| --------- |:-------:| :----------------------------------------: |:--------:|
-| hash      |string   | SHA3 hash of the object                    | NO       |
+| Attribute | Type    | Description                                | Optional | Example |
+| --------- |:-------:| :----------------------------------------: |:--------:|:--------:|
+| hash      |string   | SHA3 hash of the object                    | NO       | 
+ 603378477301a29ecb064bc5c806458b10bc4ef4b531b519fc9123ba07d02c6d" |
 | type      |number   | The type of the transaction                | NO       |
 | from      |string   | Address of from where the tokens came from | NO       |
 | to        |string   | Address of where to transfer the tokens    | YES      |
