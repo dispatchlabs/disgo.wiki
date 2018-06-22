@@ -38,10 +38,10 @@ This is an object representing your Disgo transfer of tokens. You can create a t
 #### The transaction object
 | Attribute | Type    | Description                                | Optional | Example |
 | --------- |:-------:| :----------------------------------------: |:--------:|:--------:|
-| hash      |string   | SHA3 hash of the object                    | NO       | "603378477301a29ecb064bc5c806458b10bc..." |
-| type      |number   | The type of the transaction                | NO       |
-| from      |string   | Address of from where the tokens came from | NO       |
-| to        |string   | Address of where to transfer the tokens    | YES      |
+| hash      |string   | SHA3 hash of the object                    | NO       | "603378477301a29..." |
+| type      |number   | The type of the transaction                | NO       | 0 |
+| from      |string   | Address of from where the tokens came from | NO       | "7777f2b40aa..."
+| to        |string   | Address of where to transfer the tokens    | YES      | "c296220327589..." or ""
 | value     |number   | Number of tokens to transfer               | YES      |
 | code      |string   | Smart contract deployment code             | YES      |
 | abi       |string   | Smart contract guide                       | YES      |
