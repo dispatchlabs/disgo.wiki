@@ -20,9 +20,9 @@ Not all errors map cleanly onto HTTP response codes, however. When a request is 
 | Request | Description |
 | --------- |:------- |
 | [RequestGetAccount](#Account) | Get Account info |
-| RequestGetStatus | Get Transaction Status |
-| RequestNewTransaction | Send a New Transaction |
-| RequestGetTransactionsByToAddress | Get all transactions for an address|
+| [RequestGetStatus] | Get Transaction Status |
+| [RequestNewTransaction](#Transaction) | Send a New Transaction |
+| [RequestGetTransactionsByAddress](#Retrieve) | Get all transactions for an address|
 
 <a name="Account"></a>
 Retrieve Balance
@@ -41,6 +41,7 @@ curl 'http://localhost:1975/v1/balance/7777f2b40aacbef5a5127f65418dc5f951280833'
 }
 ```
 
+<a name="Transaction"></a>
 #### Transaction
 This is an object representing your Disgo transfer of tokens, deployment of smart contract, and smart contract execution. These are our 3 different types of transactions, respectively 0, 1, and 2. Note that any parameter that says optional you should include, but leave as either an empty string or 0; with the exception of params which should be an  if empty.
 
@@ -83,6 +84,7 @@ curl -X POST -d '{"hash":"5abdb41f762ca24f1915fc217b70f59b9c164d96eaee36f2265df3
 }
 ```
 
+<a name="Retrieve"></a>
 #### Retrieve transactions objects
 
 #### Example request
