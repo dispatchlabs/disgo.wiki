@@ -33,7 +33,7 @@ curl 'http://localhost:1975/v1/balance/7777f2b40aacbef5a5127f65418dc5f951280833'
 ```
 
 #### Transaction
-This is an object representing your Disgo transfer of tokens. You can create a transaction or retrieve them.
+This is an object representing your Disgo transfer of tokens, deployment of smart contract, and smart contract execution. These are our 3 different types of transactions, respectively 0, 1, and 2. Note that any parameter that says optional you should include, but leave as either an empty string or 0; with the exception of params which should be an  if empty.
 
 #### The transaction object
 | Attribute | Type    | Description                                | Optional | Example |
@@ -46,12 +46,12 @@ This is an object representing your Disgo transfer of tokens. You can create a t
 | code      |string   | Smart contract deployment code             | YES      | "608060405234..."|
 | abi       |string   | Smart contract guide                       | YES      | "5b7b0a202..." |
 | method    |string   | Name of Method being called                | YES      | "getVar5" |
-| params    |string   | Parameters for Method                      | YES      | ["5555"] |
+| params    |JSON array| Parameters for Method                     | YES      | ["5555"] , or []|
 | time      |string   | Time of the transfer formatted in [ISO 1806](https://en.wikipedia.org/wiki/ISO_8601) |NO| 1528923572369|
-| Signature |string   | Hash owner's signature                     | NO       |
-| hertz     |number   | Amount of bandwidth to use                 | YES      |
-| fromName  |string   | From account nickname                      | YES      |
-| toName    |string   | To account nickname                        | YES      |
+| Signature |string   | Hash owner's signature                     | NO       | "7b60acd9e8f972..." |
+| hertz     |number   | Amount of bandwidth to use                 | YES      | 0 |
+| fromName  |string   | From account nickname                      | YES      | "" |
+| toName    |string   | To account nickname                        | YES      | "" |
 #### Create transaction object
 
 #### Example request
