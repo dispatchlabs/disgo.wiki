@@ -19,27 +19,10 @@ Not all errors map cleanly onto HTTP response codes, however. When a request is 
 #### Types of Request
 | Request | Description |
 | --------- |:------- |
-| [RequestGetAccount](#Account) | Get Account info |
 | [RequestNewTransaction](#Transaction) | Send a New Transaction |
 | [RequestGetStatus](#Receipt) | Get Transaction Status |
+| [RequestGetAccount](#Account) | Get Account info |
 | [RequestGetTransactionsByAddress](#Retrieve) | Get all transactions for an address|
-
-<a name="Account"></a>
-### Retrieve Balance
-This endpoint retrieves the balance of the provided address.
-
-#### Example request
-```shell
-curl 'http://localhost:1975/v1/balance/7777f2b40aacbef5a5127f65418dc5f951280833'
-```
-
-#### Example response
-```javascript
-{
-	"status": "OK",
-	"balance": 10000
-}
-```
 
 <a name="Transaction"></a>
 #### Transaction
@@ -116,3 +99,21 @@ curl 'http://localhost:1975/v1/transactions/123f681646d4a755815f9cb19e1acc8565a0
 	}]
 }
 ~~~
+
+<a name="Account"></a>
+### Retrieve Balance
+This endpoint retrieves the balance of the provided address.
+
+#### Example request
+```shell
+curl 'http://localhost:1975/v1/balance/7777f2b40aacbef5a5127f65418dc5f951280833'
+```
+
+#### Example response
+```javascript
+{
+	"status": "OK",
+	"balance": 10000
+}
+```
+
