@@ -71,50 +71,17 @@ curl 'http://35.185.218.82:1975/v1/statuses/480fd9bc-4962-4e98-825e-387e5ea83c14
 {"id":"480fd9bc-4962-4e98-825e-387e5ea83c14","type":"NewTransaction","status":"Pending","created":"2018-06-26T21:22:46.229254106Z"}
 ```
 
-<a name="Retrieve"></a>
-### Retrieve transactions objects
-
-#### Example request
-```shell
-curl 'http://localhost:1975/v1/transactions/123f681646d4a755815f9cb19e1acc8565a0c2ac'
-```
-
-#### Example response
-~~~javascript
-{
-	"status": "OK",
-	"transactions": [{
-		"hash": "34962196b64999109c60701c5200ce4bae1f7b986fb38eb9518816584de637fe",
-                "type": 0,
-		"from": "123f681646d4a755815f9cb19e1acc8565a0c2ac",
-		"to": "cc3f682246d4a755833f9cb19e1acc8565a0c2ba",
-		"value": 2,
-		"time": "2018-02-25T11:41:28.288582-08:00"
-	}, {
-		"hash": "f6c1270ccb2986ed582d1d46a850e68771184827814f733d4267ae514a7f0058",
-                "type": 0,
-		"from": "123f681646d4a755815f9cb19e1acc8565a0c2ac",
-		"to": "cc3f682246d4a755833f9cb19e1acc8565a0c2ba",
-		"value": 4,
-		"time": "2018-02-25T11:41:28.288587-08:00"
-	}]
-}
-~~~
-
 <a name="Account"></a>
-### Retrieve Balance
-This endpoint retrieves the balance of the provided address.
+### Retrieve Account info
+This endpoint retrieves the balance and other info of the provided address.
 
 #### Example request
 ```shell
-curl 'http://localhost:1975/v1/balance/7777f2b40aacbef5a5127f65418dc5f951280833'
+curl 'http://35.185.218.82:1975/v1/accounts/3ed25f42484d517cdfc72cafb7ebc9e8baa52c2c'
 ```
 
 #### Example response
-```javascript
-{
-	"status": "OK",
-	"balance": 10000
-}
+```shell
+{"id":"b439663b-39d5-4e5e-9f1d-058676d67df1","type":"GetAccount","status":"Ok","data":{"address":"3ed25f42484d517cdfc72cafb7ebc9e8baa52c2c","privateKey":"","name":"Dispatch Labs","balance":10000000,"updated":"2018-06-20T00:43:25.317112158Z","created":"2018-06-20T00:33:55.046862679Z","nonce":0},"created":"2018-06-26T22:09:20.699284944Z"}
 ```
 
