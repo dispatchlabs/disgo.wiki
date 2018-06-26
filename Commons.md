@@ -24,7 +24,7 @@ The purpose of the commons package is to contain files that are used throughout 
 <a name="configuration"></a>
 ## Configuration
 
-The configuration is loaded from a config file.  The properties are loaded into a structure that is accessible throughout the system. The loading to the properties structure is done through json serialization into the object. 
+The properties are loaded into a structure that is accessible throughout the system. The loading to the properties structure is done through json serialization into the object. 
 :
 
 ```go
