@@ -76,7 +76,7 @@ The Dispatch protocol is built using a novel *Delegated Asynchronous Proof-of-St
 
 <a name="DVM"></a>
 #### [DVM](https://github.com/dispatchlabs/disgo/wiki/DVM)
-The [DVM](https://github.com/dispatchlabs/disgo/dvm)(Dispatch Virtual Machine) handles our state and transaction execution. It is backwards compatible with the EVM(Ethereum Virtual Machine). This is where our smart contracts live.
+The [DVM](https://github.com/dispatchlabs/disgo/tree/master/dvm)(Dispatch Virtual Machine) handles our state and transaction execution. It is backwards compatible with the EVM(Ethereum Virtual Machine). This is where our smart contracts live.
 
 
 <a name="design"></a>
