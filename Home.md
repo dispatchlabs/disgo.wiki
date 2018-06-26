@@ -101,12 +101,9 @@ __Run this code to be part of the best business enabling, open-source chain on t
 
 <a name="dev_box"></a>
 ##### Dev Box
--Get Disgo code 
-`go get github.com/dispatchlabs/disgo`
--Go to Disgo repository (in your $GOPATH)
- `cd ~/go/src/github.com/dispatchlabs/disgo`
--Run 
-`go run main.go`
+-`go get github.com/dispatchlabs/disgo`
+-`cd ~/go/src/github.com/dispatchlabs/disgo`
+-`go run main.go`
 
 <a name="docker"></a>
 ##### As Service with Docker
