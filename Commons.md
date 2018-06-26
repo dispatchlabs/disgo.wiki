@@ -58,9 +58,14 @@ A Sample json is as follows:
 The system will generate a wallet file in JSON format.  The first time Disgo is started on a new machine, the wallet.json is generated automatically.  This file is stored in the users $HOME/.disgo/wallet.json like the following:
 ```json
 {
-  "address": "36bb7f57cac7473d1c029e7ce1d5cefb6b1aa8d5", 
-  "balance": 100000, 
-  "privateKey": "334fb915cdd65ad6972e8ed71ed44ed655b77c50d64c7ebe2a86c3ab68e0eac9"
+  {"address":"aa23bd89e23f826cf24afc73caad5ee72905b0c5",
+   "balance":0,
+   "created":"0001-01-01T00:00:00Z",
+   "name":"",
+   "nonce":0,
+   "privateKey":"d05b2e5111ee756a7bc9a8a7c5b9c5e561bf913c35971aa0258abd1198a99883",
+   "updated":"0001-01-01T00:00:00Z"
+  }
 }
 ```
 
