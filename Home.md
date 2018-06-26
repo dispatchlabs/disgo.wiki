@@ -181,7 +181,7 @@ VS Code
 <a name="run_as_delegate"></a>
 ## Migrating a Disgo Node to become a Delegate
 
-First, this is section is only for the Alpha release as the Election cycle for Delegates has not yet been completed.
+First, this is section is only for the Alpha release as the Election cycle for Delegates has not yet been completed. (Testnet 2.0 has set delegates, this will not effect that)
 
 - Setup a Disgo Node - see `Setting up a the Disgo Node` above
 
