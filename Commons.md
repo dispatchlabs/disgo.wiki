@@ -24,35 +24,31 @@ The purpose of the commons package is to contain files that are used throughout 
 <a name="configuration"></a>
 ## Configuration
 
-The configuration is loaded from a properties file.  The properties are loaded into a structure that is accessible throughout the system:
+The configuration is loaded from a config file.  The properties are loaded into a structure that is accessible throughout the system:
 
 ```go
-type DisgoProperties struct {
-	HttpPort          int
-	HttpHostIp        string
-	GrpcPort          int
-	GrpcTimeout       int
-	UseQuantumEntropy bool
-	IsSeed            bool
-	IsDelegate        bool
-	SeedList          []string
-	DaposDelegates    []string
-	NodeId            string
-	ThisIp            string
+type Config struct {
+	HttpEndpoint       *Endpoint   `json:"httpEndpoint"`
+	GrpcEndpoint       *Endpoint   `json:"grpcEndpoint"`
+	GrpcTimeout        int         `json:"grpcTimeout"`
+	SeedEndpoints      []*Endpoint `json:"seedEndpoints"`
+	DelegateEndpoints  []*Endpoint `json:"delegateEndpoints"`
+	UseQuantumEntropy  bool        `json:"useQuantumEntropy"`
+	GenesisTransaction string      `json:"genesisTransaction"`
 }
 ```
 
 A Sample json is as follows:
 ```json
 {
+
     "httpEndpoint":{"host":"0.0.0.0","port":1975},
     "grpcEndpoint":{"host":"127.0.0.1","port":1973},
     "grpcTimeout":5,
     "seedEndpoints":[{"host":"127.0.0.1","port":1973}],
     "delegateEndpoints":[],
     "useQuantumEntropy":false,
-	"nodeId": "My-NODE-XXXXX",
-	"thisIp": "192.168.7.104"
+    "genesisTransaction":"{\"hash\":\"a48ff2bd1fb99d9170e2bae2f4ed94ed79dbc8c1002986f8054a369655e29276\",\"type\":0,\"from\":\"e6098cc0d5c20c6c31c4d69f0201a02975264e94\",\"to\":\"3ed25f42484d517cdfc72cafb7ebc9e8baa52c2c\",\"value\":10000000,\"data\":\"\",\"time\":0,\"signature\":\"03c1fdb91cd10aa441e0025dd21def5ebe045762c1eeea0f6a3f7e63b27deb9c40e08b656a744f6c69c55f7cb41751eebd49c1eedfbd10b861834f0352c510b200\",\"hertz\":0,\"fromName\":\"\",\"toName\":\"\"}"}
 }
 ```
 
