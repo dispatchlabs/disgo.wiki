@@ -45,19 +45,12 @@ type DisgoProperties struct {
 A Sample json is as follows:
 ```json
 {
-	"httpPort": 1975,
-	"httpHostIp": "0.0.0.0",
-	"grpcPort": 1973,
-	"grpcTimeout": 5,
-	"useQuantumEntropy": false,
-	"isSeed": false,
-	"isDelegate": false,
-	"seedList": [
-		"10.xxx.xxx.xxx"
-	],
-	"daposDelegates": [
-		"Delegate-NODE-1"
-	],
+    "httpEndpoint":{"host":"0.0.0.0","port":1975},
+    "grpcEndpoint":{"host":"127.0.0.1","port":1973},
+    "grpcTimeout":5,
+    "seedEndpoints":[{"host":"127.0.0.1","port":1973}],
+    "delegateEndpoints":[],
+    "useQuantumEntropy":false,
 	"nodeId": "My-NODE-XXXXX",
 	"thisIp": "192.168.7.104"
 }
