@@ -62,17 +62,17 @@ The disgo repository is composed of several smaller "building block" [[modules]]
 
 <a name="commons"></a>
 #### [Commons](https://github.com/dispatchlabs/disgo/wiki/Commons)
-commons contains the common code that multiple components depend on. All projects in the repositry depend on commons.
+[Commons](https://github.com/dispatchlabs/disgo/tree/master/commons) contains the common code that multiple components depend on. All projects in the repository depend on Commons.
 
 <a name="disgover"></a>
 #### [DisGover](https://github.com/dispatchlabs/disgo/wiki/Disgover)
 
-disGover is our node discovery module. Built using libp2p, disgovery should solve the distributed system bootstrapping problem of finding other nodes in the network. Eventually, we'll expand on this module to support the discovery of non-node entities, like artifacts.
+[DisGover](https://github.com/dispatchlabs/disgo/tree/master/disgover) is our node discovery module. Built using libp2p, disgovery should solve the distributed system bootstrapping problem of finding other nodes in the network. Eventually, we'll expand on this module to support the discovery of non-node entities, like artifacts.
 
 <a name="dapos"></a>
 #### [DAPoS](https://github.com/dispatchlabs/disgo/wiki/Dapos)
 
-The Dispatch protocol is built using a novel *Delegated Asynchronous Proof-of-Stake* consensus algorithm called DAPoS. The [dapos](https://github.com/dispatchlabs/disgo/dapos) repo is the modular implementation of the consensus implemented in Go. 
+The Dispatch protocol is built using a novel *Delegated Asynchronous Proof-of-Stake* consensus algorithm called DAPoS. The [dapos](https://github.com/dispatchlabs/disgo/tree/master/dapos) repo is the modular implementation of the consensus implemented in Go. 
 
 <a name="DVM"></a>
 #### [DVM](https://github.com/dispatchlabs/disgo/wiki/DVM)
