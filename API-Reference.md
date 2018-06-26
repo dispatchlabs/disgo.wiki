@@ -25,7 +25,7 @@ Not all errors map cleanly onto HTTP response codes, however. When a request is 
 | [RequestGetTransactionsByAddress](#Retrieve) | Get all transactions for an address|
 
 <a name="Transaction"></a>
-#### Transaction
+### Transaction
 This is an object representing your Disgo transfer of tokens, deployment of smart contract, and smart contract execution. These are our 3 different types of transactions, respectively 0, 1, and 2. Note that any parameter that says optional you should include, but leave as either an empty string or 0; with the exception of params which should be an  if empty.
 
 #### The transaction object
@@ -67,11 +67,11 @@ curl -X POST -d '{"hash":"5abdb41f762ca24f1915fc217b70f59b9c164d96eaee36f2265df3
 }
 ```
 <a name="Receipt"></a>
-#### Checking on a transaction
+### Checking on a transaction
 
 
 <a name="Retrieve"></a>
-#### Retrieve transactions objects
+### Retrieve transactions objects
 
 #### Example request
 ```shell
