@@ -49,21 +49,13 @@ This is an object representing your Disgo transfer of tokens, deployment of smar
 
 #### Example request
 ```shell
-curl -X POST -d '{"hash":"5abdb41f762ca24f1915fc217b70f59b9c164d96eaee36f2265df339b4fcceb0","from":"7777f2b40aacbef5a5127f65418dc5f951280833","to":"c296220327589dc04e6ee01bf16563f0f53895bb","value":100,"time":"2018-03-16T15:29:04.287216-07:00","signature":"38fbce7db5d744700cd3deb9162d6783e4fee32039d7bb0210d27e316fa69f3e5a965fa6a8ff1bc8d1f3dac793277e2321a0425d5deab7278bdcb61cc9f9537a00"}' 'http://localhost:1975/v1/transactions'
+curl -X POST -d '{"hash":"419fdf66583316a14fb98a60888a0e70972dc0437f8e9c18b355495b00e73507","type":0,"from":"3ed25f42484d517cdfc72cafb7ebc9e8baa52c2c","to":"d70613f93152c84050e7826c4e2b0cc02c1c3b99","value":999,"code":"","abi":"","method":"","params":null,"time":1528409587556,"signature":"4264dea5973016e917a3aa0d92865b63b8e6404d50fb864717430acfc718c58704e1e146c0e5fcdce02ff98e96303b2a84375bf1de68ce9c452cd4454d87d1e800","hertz":0,"fromName":"","toName":""}' 'http://10.0.1.2:1975/v1/transactions'
 ```
 
 #### Example response
 ```javascript
 {
-	"status": "OK",
-	"transaction": {
-		"hash": "603378477301a29ecb064bc5c806458b10bc4ef4b531b519fc9123ba07d02c6d",
-                "type": 0,
-		"from": "123f681646d4a755815f9cb19e1acc8565a0c2ac",
-		"to": "553f681646d4a755815f9cb19e1acc8533a0c2ac",
-		"value": 1,
-		"time": "2018-02-25T11:40:23.367223-08:00"
-	}
+	{"id":"480fd9bc-4962-4e98-825e-387e5ea83c14","type":"NewTransaction","status":"Pending","created":"2018-06-26T21:22:46.229254106Z"}
 }
 ```
 <a name="Receipt"></a>
