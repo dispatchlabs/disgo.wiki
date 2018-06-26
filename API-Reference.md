@@ -60,7 +60,16 @@ curl -X POST -d '{"hash":"419fdf66583316a14fb98a60888a0e70972dc0437f8e9c18b35549
 ```
 <a name="Receipt"></a>
 ### Checking on a transaction
+To check on the status of your transaction, ask a delegate with the id of the receipt that you received.
 
+#### Example request
+```shell 
+curl 'http://35.185.218.82:1975/v1/statuses/480fd9bc-4962-4e98-825e-387e5ea83c14'
+```
+#### Example response
+```shell 
+{"id":"480fd9bc-4962-4e98-825e-387e5ea83c14","type":"NewTransaction","status":"Pending","created":"2018-06-26T21:22:46.229254106Z"}
+```
 
 <a name="Retrieve"></a>
 ### Retrieve transactions objects
