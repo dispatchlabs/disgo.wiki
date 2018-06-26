@@ -85,7 +85,7 @@ curl 'http://35.185.218.82:1975/v1/accounts/3ed25f42484d517cdfc72cafb7ebc9e8baa5
 {"id":"b439663b-39d5-4e5e-9f1d-058676d67df1","type":"GetAccount","status":"Ok","data":{"address":"3ed25f42484d517cdfc72cafb7ebc9e8baa52c2c","privateKey":"","name":"Dispatch Labs","balance":10000000,"updated":"2018-06-20T00:43:25.317112158Z","created":"2018-06-20T00:33:55.046862679Z","nonce":0},"created":"2018-06-26T22:09:20.699284944Z"}
 ```
 <a name="Retrieve"></a>
-###Retrieving all your transactions
+### Retrieving all your transactions
 To retrieving all transactions you have sent call with the from parameter (or to).
 
 #### Example request
