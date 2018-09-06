@@ -13,6 +13,7 @@ Disgo uses conventional HTTP response codes to indicate the success or failure o
 | 404 - Not Found	        |The requested resource doesn't exist. |
 | 405 - Method Not Allowed	        |The requested resource doesn't exist. |
 | 409 - Conflict	        |The request conflicts with another request  |
+| 418 - I'm a teapot	        |The request conflicts with another request  |
 | 429 - Too Many Requests |Too many requests hit the API too quickly. We recommend an exponential backoff of your requests. |
 | 500, 502, 503, 504 -    |Server Errors	Something went wrong on Disgo's end. (These are rare.) |
 
@@ -20,14 +21,14 @@ Disgo uses conventional HTTP response codes to indicate the success or failure o
 
 | Request | Description |
 | --------- |:------- |
-| [RequestDelegates](#Delegates) | Get Delegates |
-| [RequestAccounts](#Account) | Get Accounts |
-| [RequestAccounts](#Accounts) | Get Account Details |
-| [RequestGetTransactions](#Transactions) | List all transactions|
-| [RequestGetTransactionsByAddress](#TransactionsFrom) | List all transactions from an address|
-| [RequestGetTransactionsByAddress](#TransactionsTo) | List all transactions to an address|
-| [RequestGetStatus](#Receipt) | Get Transaction Status |
-| [RequestNewTransaction](#Transaction) | Send a New Transaction |
+| [ListDelegates](#Delegates) | List delegates |
+| [ListAccounts](#Accounts) | List accounts |
+| [GetAccount](#Account) | Get account details |
+| [ListTransactions](#Transactions) | List all transactions|
+| [GetTransactionsToAddress](#TransactionsFrom) | Get transactions from an address|
+| [GetTransactionsFromAddress](#TransactionsTo) | Get transactions to an address|
+| [GetStatus](#Receipt) | Get transaction status |
+| [NewTransaction](#Transaction) | Send a new transaction |
 
 <a name="Delegates"></a>
 ### List Delegates
@@ -116,7 +117,7 @@ curl 'http://35.185.224.243:1975/v1/accounts/2674ad19f8472a953b4b9eebf53e9fce4e9
 
 <a name="Transaction"></a>
 ### Transactions
-This is an object representing your Disgo transfer of tokens, deployment of smart contract, and smart contract execution. These are 3 types of transactions, respectively 0, 1, and 2. 
+This is an object representing your Disgo transfer of tokens, deployment of smart contract, and smart contract execution. These are 3 types of transactions, respectively 0, 1, and 2. Type 0 is a token transfer. Type 1 is deploying a smart contract. Type 2 is executing a smart contract. 
 
 #### The transaction object
 | Attribute | Type    | Description                                | Optional | Example |
