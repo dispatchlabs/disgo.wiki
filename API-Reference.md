@@ -13,7 +13,7 @@ Disgo uses conventional HTTP response codes to indicate the success or failure o
 | 404 - Not Found	        |The requested resource doesn't exist. |
 | 405 - Method Not Allowed	        |The requested resource doesn't exist. |
 | 409 - Conflict	        |The request conflicts with another request  |
-| 418 - I'm a teapot	        |The request conflicts with another request  |
+| 418 - I'm a teapot	        |The node is not a delegate. Please use a delegate when making this request.  |
 | 429 - Too Many Requests |Too many requests hit the API too quickly. We recommend an exponential backoff of your requests. |
 | 500, 502, 503, 504 -    |Server Errors	Something went wrong on Disgo's end. (These are rare.) |
 
@@ -299,7 +299,19 @@ This endpoint will allow you to send a transaction using the hash of the transac
 
 #### Example request
 ```shell
-curl -X POST -d '{"hash":"419fdf66583316a14fb98a60888a0e70972dc0437f8e9c18b355495b00e73507","type":0,"from":"3ed25f42484d517cdfc72cafb7ebc9e8baa52c2c","to":"d70613f93152c84050e7826c4e2b0cc02c1c3b99","value":999,"code":"","abi":"","method":"","params":null,"time":1528409587556,"signature":"4264dea5973016e917a3aa0d92865b63b8e6404d50fb864717430acfc718c58704e1e146c0e5fcdce02ff98e96303b2a84375bf1de68ce9c452cd4454d87d1e800","hertz":0,"fromName":"","toName":""}' 'http://seed.dispatchlabs.io/v1/transactions'
+curl -X POST -d '{
+        "hash": "c513abbc689060a5e1822bfd25bbf7c6c191ec447604421c096898008e072cf6",
+        "type": 0,
+        "from": "e0f7c6c1bf81d79acf190333ee97994f0220d84b",
+        "to": "6b728eb24434d31a3e7153f64da0a039bff307e4",
+        "value": 5,
+        "abi": "{}",
+        "time": 1535528033231,
+        "signature": "bdeff3f60f1b8e3ca80b3aed33081ccc64f0b601fd874bc34de2be87e4f0da402041c08455cf38c27bc2dfbf1d69450b3fb00fb9773e1d4b87b0365d458d452a00",
+        "hertz": 0,
+        "fromName":"",
+        "toName":""
+}' 'http://35.185.224.243:1975/v1/transactions'
 ```
 
 #### Example response
