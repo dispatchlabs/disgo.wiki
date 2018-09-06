@@ -6,17 +6,17 @@ Disgo uses conventional HTTP response codes to indicate the success or failure o
 #### Status and Error Codes
 | Status Code.          | Summary                         | 
 | --------------------- |:-------------------------------:| 
-200 - OK                |Everything worked as expected.
-400 - Bad Request       |The request was unacceptable, often due to missing a required parameter.
-401 - Unauthorized      |No valid API key provided.
-402 - Request Failed    |The parameters were valid but the request failed.
-404 - Not Found	        |The requested resource doesn't exist.
-409 - Conflict	        |The request conflicts with another request 
-429 - Too Many Requests |Too many requests hit the API too quickly. We recommend an exponential backoff of your requests.
-500, 502, 503, 504 -    |Server Errors	Something went wrong on Disgo's end. (These are rare.)
+| 200 - OK                |Everything worked as expected. |
+| 400 - Bad Request       |The request was unacceptable, often due to missing a required parameter. |
+| 401 - Unauthorized      |No valid API key provided. |
+| 402 - Request Failed    |The parameters were valid but the request failed. |
+| 404 - Not Found	        |The requested resource doesn't exist. |
+| 409 - Conflict	        |The request conflicts with another request  |
+| 429 - Too Many Requests |Too many requests hit the API too quickly. We recommend an exponential backoff of your requests. |
+| 500, 502, 503, 504 -    |Server Errors	Something went wrong on Disgo's end. (These are rare.) |
 
 ## Example API Requests
-Please use the base URL http://seed.dispatchlabs.io:1975/ for all API requests.
+
 | Request | Description |
 | --------- |:------- |
 | [RequestDelegates](#Delegates) | Get Delegates |
@@ -30,7 +30,7 @@ Please use the base URL http://seed.dispatchlabs.io:1975/ for all API requests.
 
 <a name="Delegates"></a>
 ### List Delegates
-This API call will return a list of all delegates on the Dispatch network. 
+This API call will return a list of all delegates on the Dispatch network.  Please use the base URL http://seed.dispatchlabs.io:1975/ for this API call.
 
 #### Example request
 ```shell
@@ -223,21 +223,77 @@ curl 'http://35.185.224.243:1975/v1/transactions/from/6b728eb24434d31a3e7153f64d
 }
 ```
 
+
+<a name="TransactionsTo"></a>
+### Retrieving all transactions sent from an address.
+Call to retrieve all transactions filtered using from parameter (or to).
+
+#### Example request
+```shell
+curl 'http://35.185.224.243:1975/v1/transactions/from/6b728eb24434d31a3e7153f64da0a039bff307e4'
+```
+
+#### Example response
+```shell
+{
+    "status": "Ok",
+    "humanReadableStatus": "Ok",
+    "data": [
+          {
+            "hash": "ebd595cfb1e8631ca5082f536def1936137294ba8156d2f277f183066cb23f00",
+            "type": 0,
+            "from": "3ed25f42484d517cdfc72cafb7ebc9e8baa52c2c",
+            "to": "6b728eb24434d31a3e7153f64da0a039bff307e4",
+            "value": 10000,
+            "abi": "{}",
+            "time": 1535498223380,
+            "signature": "ac28060ac2dc0dfeb02a98a5232fb1b3ce8f35b5e9451a45d3f12b71761b50105ac4fba14b1c0dd21e5e1000edfc721767bf2233571db0185706fd8f83a4be3e00",
+            "hertz": 0,
+            "receipt": {
+                "transactionHash": "ebd595cfb1e8631ca5082f536def1936137294ba8156d2f277f183066cb23f00",
+                "status": "Ok",
+                "created": "2018-08-28T23:17:08.548951261Z"
+            },
+            "gossip": [
+                {
+                    "hash": "f3656df55eecc1c7b2ae07a5e4c599d84c855813c6f40942f058705006f02827",
+                    "address": "61f93e079669e5f0845bad36c77fdf29446c7f6d",
+                    "transactionHash": "ebd595cfb1e8631ca5082f536def1936137294ba8156d2f277f183066cb23f00",
+                    "time": 1535498223536,
+                    "signature": "c6289954cbb1b003b48eac6832a0ad265c721c0918b2bf3690f8cd4876377c0911fa80b60d605db9af7f0778a189558f0bf6f6fac0f7d665fc72faf8a2d783a200"
+                },... {}
+            ],
+            "fromName": "Dispatch Labs"
+        }
+    ],
+    "created": "2018-09-06T00:14:51.938422497Z"
+}
+```
+
 <a name="Receipt"></a>
 ### Check the status of a transaction
-To check on the status of your transaction, ask a delegate with the id of the receipt that you received.
+To check on the status of your transaction, make an API request to a delegate with the id of the receipt that you received.
 
 #### Example request
 ```shell 
-curl 'http://35.185.218.82:1975/v1/receipt/{hash}'
+curl 'http://35.185.224.243:1975/v1/receipts/c513abbc689060a5e1822bfd25bbf7c6c191ec447604421c096898008e072cf6'
 ```
 #### Example response
 ```shell 
-{"id":"480fd9bc-4962-4e98-825e-387e5ea83c14","type":"NewTransaction","status":"Pending","created":"2018-06-26T21:22:46.229254106Z"}
+{
+    "status": "Ok",
+    "humanReadableStatus": "Ok",
+    "data": {
+        "transactionHash": "c513abbc689060a5e1822bfd25bbf7c6c191ec447604421c096898008e072cf6",
+        "status": "Ok",
+        "created": "2018-08-29T07:33:58.503348352Z"
+    },
+    "created": "2018-09-06T00:16:37.846800891Z"
+}
 ```
 
 #### Create a new transaction
-Note that any parameter that says optional you should include, but leave as either an empty string or 0; with the exception of params which should be an  if empty.
+This endpoint will allow you to send a transaction using the hash of the transaction. Note that any parameter that is optional you should include and send as an empty string or 0; with the exception of the parameter named "params" which should be "[]" if empty.
 
 #### Example request
 ```shell
