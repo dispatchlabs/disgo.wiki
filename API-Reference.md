@@ -1,7 +1,7 @@
 The Disgo API is a modern HTTP interface that follows the REST architecture (https://en.wikipedia.org/wiki/Representational_state_transfer) with a JSON format. Our API has predictable, resource-oriented URLs, and uses HTTP response codes to indicate API errors. We use built-in HTTP features, like HTTP authentication and HTTP verbs, which are understood by off-the-shelf HTTP clients. We support cross-origin resource sharing, allowing you to interact securely with our API from a client-side web application. [JSON](http://www.json.org) is returned by all API responses, including errors, although our API libraries convert responses to appropriate language-specific objects.
 
 ### HTTP Responses
-Disgo uses conventional HTTP response codes to indicate the success or failure of an API request. In general, codes in the 2xx range indicate success, codes in the 4xx range indicate an error that failed given the information provided, and codes in the 5xx range indicate an error with Disgo's nodes. When a request is valid but does not complete successfully, we return a 402 error code.
+Disgo uses conventional HTTP response codes to indicate the success or failure of an API request. Response codes in the 200-299 range indicate success, codes in the 400-499 range indicate an error that failed given the information provided, and codes in the 500-599 range indicate an error with the Dispatch node. When a request is valid but does not complete successfully, we return a 402 error code.
 
 #### Status and Error Codes
 | Status Code.          | Summary                         | 
@@ -20,12 +20,13 @@ Please use the base URL http://seed.dispatchlabs.io:1975/ for all API requests.
 | Request | Description |
 | --------- |:------- |
 | [RequestDelegates](#Delegates) | Get Delegates |
-| [RequestAccounts](#Accounts) | Get Accounts |
+| [RequestAccounts](#Account) | Get Accounts |
 | [RequestAccounts](#Accounts) | Get Account Details |
-| [RequestNewTransaction](#Transaction) | Send a New Transaction |
+| [RequestGetTransactions](#Transactions) | List all transactions|
+| [RequestGetTransactionsByAddress](#TransactionsFrom) | List all transactions from an address|
+| [RequestGetTransactionsByAddress](#TransactionsTo) | List all transactions to an address|
 | [RequestGetStatus](#Receipt) | Get Transaction Status |
-| [RequestGetAccount](#Account) | Get Account info |
-| [RequestGetTransactionsByAddress](#Retrieve) | Get all transactions for an address|
+| [RequestNewTransaction](#Transaction) | Send a New Transaction |
 
 <a name="Delegates"></a>
 ### List Delegates
@@ -114,7 +115,7 @@ curl 'http://35.185.224.243:1975/v1/accounts/2674ad19f8472a953b4b9eebf53e9fce4e9
 
 <a name="Transaction"></a>
 ### Transactions
-This is an object representing your Disgo transfer of tokens, deployment of smart contract, and smart contract execution. These are 3 types of transactions, respectively 0, 1, and 2. Note that any parameter that says optional you should include, but leave as either an empty string or 0; with the exception of params which should be an  if empty.
+This is an object representing your Disgo transfer of tokens, deployment of smart contract, and smart contract execution. These are 3 types of transactions, respectively 0, 1, and 2. 
 
 #### The transaction object
 | Attribute | Type    | Description                                | Optional | Example |
@@ -134,32 +135,92 @@ This is an object representing your Disgo transfer of tokens, deployment of smar
 | fromName  |string   | From account nickname                      | YES      | "" |
 | toName    |string   | To account nickname                        | YES      | "" |
 
-#### Create transaction
+<a name="Transactions"></a>
+### Get all transactions
+Call to retrieve all transactions on a Dispatch delegate.
 
 #### Example request
 ```shell
-curl -X POST -d '{"hash":"419fdf66583316a14fb98a60888a0e70972dc0437f8e9c18b355495b00e73507","type":0,"from":"3ed25f42484d517cdfc72cafb7ebc9e8baa52c2c","to":"d70613f93152c84050e7826c4e2b0cc02c1c3b99","value":999,"code":"","abi":"","method":"","params":null,"time":1528409587556,"signature":"4264dea5973016e917a3aa0d92865b63b8e6404d50fb864717430acfc718c58704e1e146c0e5fcdce02ff98e96303b2a84375bf1de68ce9c452cd4454d87d1e800","hertz":0,"fromName":"","toName":""}' 'http://seed.dispatchlabs.io/v1/transactions'
+curl 'http://35.185.224.243:1975/v1/transactions/'
 ```
 
 #### Example response
-```javascript
+```shell
 {
-	{"id":"480fd9bc-4962-4e98-825e-387e5ea83c14","type":"NewTransaction","status":"Pending","created":"2018-06-26T21:22:46.229254106Z"}
+    "status": "Ok",
+    "humanReadableStatus": "Ok",
+    "data": [
+        {
+            "hash": "014ac414be6cff6db9d20e131418dae502a4e7d6efaa015b73cb8c2c05031f3b",
+            "type": 0,
+            "from": "6b728eb24434d31a3e7153f64da0a039bff307e4",
+            "to": "9fdd1b96f5eda025ba2ff9f8201cb496af839d0f",
+            "value": 5,
+            "abi": "{}",
+            "time": 1535527996533,
+            "signature": "2190831ad6e28c9e664c03905ba9e82c1b208de14bfea9367ed3addc95ac03985a278d43ffd6bd33e28fd9d910116d6a7ea4e65efd781d787a53cfb94c9485e501",
+            "hertz": 0,
+            "receipt": {
+                "transactionHash": "",
+                "status": "",
+                "created": "0001-01-01T00:00:00Z"
+            }
+        },.... {}
+    ],
+    "created": "2018-09-06T00:03:18.822716546Z"
 }
 ```
 
-<a name="Retrieve"></a>
-### Retrieving all your transactions
-Call to retrieve all transactions you have sent call with the from parameter (or to).
+<a name="TransactionsFrom"></a>
+### Retrieving all transactions sent from an address.
+Call to retrieve all transactions filtered using from parameter (or to).
 
 #### Example request
 ```shell
-curl 'http://seed.dispatchlabs.io/v1/transactions/from/3ed25f42484d517cdfc72cafb7ebc9e8baa52c2c'
+curl 'http://35.185.224.243:1975/v1/transactions/from/6b728eb24434d31a3e7153f64da0a039bff307e4'
 ```
 
 #### Example response
 ```shell
-{"id":"60aeb595-ab71-4c49-a8a6-bf60776b1f52","type":"GetTransactionsByFromAddress","status":"Ok","data":[{(transaction data)},{(transaction data)},{(transaction data)}]
+{
+    "status": "Ok",
+    "humanReadableStatus": "Ok",
+    "data": [
+        {
+            "hash": "a39e21aa967120da95993a4a988e5009d72120bcbb3aad70da65ac0183512010",
+            "type": 2,
+            "from": "6b728eb24434d31a3e7153f64da0a039bff307e4",
+            "to": "1a08733f2a9ebf6b33ea792f10a153364c406ff1",
+            "abi": "5b7b22636f6e7374616e74223a747275652c22696e70757473223a5b7b226e616d65223a2279222c2274797065223a2275696e74323536227d5d2c226e616d65223a22706c75734f6e65222c226f757470757473223a5b7b226e616d65223a2278222c2274797065223a2275696e74323536227d5d2c2270617961626c65223a66616c73652c2273746174654d75746162696c697479223a2270757265222c2274797065223a2266756e6374696f6e227d5d",
+            "method": "plusOne",
+            "params": [
+                1
+            ],
+            "time": 1535528027657,
+            "signature": "25ac7d5afc36ef329d70a03feff833897f1ded26a3d10a888934dfcc76f5975e30b44d5f19722812831ea6d6c90fb0d0336a502a8b8c7d0a6adfac0e5e07b18100",
+            "hertz": 2,
+            "receipt": {
+                "transactionHash": "a39e21aa967120da95993a4a988e5009d72120bcbb3aad70da65ac0183512010",
+                "status": "Ok",
+                "contractAddress": "1a08733f2a9ebf6b33ea792f10a153364c406ff1",
+                "contractResult": [
+                    2
+                ],
+                "created": "2018-08-29T07:33:52.918897036Z"
+            },
+            "gossip": [
+                {
+                    "hash": "5969084427bf52920f57ca7302e1cf92282ce5e1d3c52edd7181fb5c42669f99",
+                    "address": "dea18bfabd1ebb0e2249652031a0f7c12c5f09ed",
+                    "transactionHash": "a39e21aa967120da95993a4a988e5009d72120bcbb3aad70da65ac0183512010",
+                    "time": 1535528027905,
+                    "signature": "3e89fd88b53b0303e05f8b922dad9a5e9b7e759c60ef513079ab50d0883b620657f4e14d00a3df2854d68dc473ee8d1f0c4b8047eec2725f95c480c53468009501"
+                },...
+            ]
+        },...
+     ],
+    "created": "2018-09-06T00:11:12.44461441Z"
+}
 ```
 
 <a name="Receipt"></a>
@@ -173,4 +234,19 @@ curl 'http://35.185.218.82:1975/v1/receipt/{hash}'
 #### Example response
 ```shell 
 {"id":"480fd9bc-4962-4e98-825e-387e5ea83c14","type":"NewTransaction","status":"Pending","created":"2018-06-26T21:22:46.229254106Z"}
+```
+
+#### Create a new transaction
+Note that any parameter that says optional you should include, but leave as either an empty string or 0; with the exception of params which should be an  if empty.
+
+#### Example request
+```shell
+curl -X POST -d '{"hash":"419fdf66583316a14fb98a60888a0e70972dc0437f8e9c18b355495b00e73507","type":0,"from":"3ed25f42484d517cdfc72cafb7ebc9e8baa52c2c","to":"d70613f93152c84050e7826c4e2b0cc02c1c3b99","value":999,"code":"","abi":"","method":"","params":null,"time":1528409587556,"signature":"4264dea5973016e917a3aa0d92865b63b8e6404d50fb864717430acfc718c58704e1e146c0e5fcdce02ff98e96303b2a84375bf1de68ce9c452cd4454d87d1e800","hertz":0,"fromName":"","toName":""}' 'http://seed.dispatchlabs.io/v1/transactions'
+```
+
+#### Example response
+```javascript
+{
+	{"id":"480fd9bc-4962-4e98-825e-387e5ea83c14","type":"NewTransaction","status":"Pending","created":"2018-06-26T21:22:46.229254106Z"}
+}
 ```
