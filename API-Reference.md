@@ -22,13 +22,24 @@ Disgo uses conventional HTTP response codes to indicate the success or failure o
 | Request | Description |
 | --------- |:------- |
 | [ListDelegates](#Delegates) | List delegates |
+| [SubscribeDelegate](#Subscribe) | Subscribe to a delegate |
+| [UnsubscribeDelegate](#Unsubscribe) | Unsubscribe to a delegate |
 | [ListAccounts](#Accounts) | List accounts |
-| [GetAccount](#Account) | Get account details |
+| [GetAccount](#AccountDetail) | Get account details |
 | [ListTransactions](#Transactions) | List all transactions|
-| [GetTransactionsToAddress](#TransactionsFrom) | Get transactions from an address|
-| [GetTransactionsFromAddress](#TransactionsTo) | Get transactions to an address|
+| [ListTransactionsToAddress](#TransactionsFrom) | List transactions from an address|
+| [ListTransactionsFromAddress](#TransactionsTo) | List transactions to an address|
+| [NewTransaction](#Transaction) | Add a new transaction |
 | [GetStatus](#Receipt) | Get transaction status |
-| [NewTransaction](#Transaction) | Send a new transaction |
+| [ListArtifacts](#Artifacts) | Run a query for artifacts |
+| [GetArtifact](#GetArtifact) | Get an artifact by it's hash |
+| [NewArtifact](#NewArtifact) | Add a new artifact |
+| [Page](#Page) | Get the Page |
+| [GetPage](#GetPage) | Get a Page by it's hash |
+| [GetQueue](#GetQueue) | Get the Queue |
+| [ListGossip](#ListGossip) | List all the Gossip |
+| [GetGossip](#GetGossip) | Get a Gossip |
+
 
 <a name="Delegates"></a>
 ### List Delegates
@@ -61,6 +72,7 @@ curl 'http://seed.dispatchlabs.io:1975/v1/delegates'
 }
 ```
 
+
 <a name="Accounts"></a>
 ### List Accounts
 This endpoint returns a list of all accounts on the Dispatch network. 
@@ -88,8 +100,36 @@ curl 'http://35.185.224.243:1975/v1/accounts'
 }
 ```
 
-<a name="Account "></a>
+<a name="AccountDetail"></a>
 ### Get Account details
+This endpoint retrieves the detailed account information and balance of an address. 
+
+#### Example request
+```shell
+curl 'http://35.185.224.243:1975/v1/accounts/2674ad19f8472a953b4b9eebf53e9fce4e9bf718'
+```
+
+#### Example response
+```shell
+{
+    "status": "Ok",
+    "humanReadableStatus": "Ok",
+    "data": {
+        "address": "2674ad19f8472a953b4b9eebf53e9fce4e9bf718",
+        "name": "",
+        "balance": 0,
+        "transactionHash": "c0f53ec38a6dc04a632d45aa570cb77903ef1d302f547e4583bb7313400fda1a",
+        "updated": "2018-08-28T21:20:41.192534758Z",
+        "created": "2018-08-28T21:20:29.358826557Z",
+        "nonce": 0
+    },
+    "created": "2018-09-05T23:57:13.958756313Z"
+}
+```
+
+
+<a name="Artifacts"></a>
+### Get Artifacts
 This endpoint retrieves the detailed account information and balance of an address. 
 
 #### Example request
@@ -313,6 +353,23 @@ curl -X POST -d '{
         "toName":""
 }' 'http://35.185.224.243:1975/v1/transactions'
 ```
+curl -X POST -d '{
+"hash":"419fdf66583316a14fb98a60888a0e70972dc0437f8e9c18b355495b00e73507",
+"type":0,
+"from":"3ed25f42484d517cdfc72cafb7ebc9e8baa52c2c",
+"to":"d70613f93152c84050e7826c4e2b0cc02c1c3b99",
+"value":999,
+"code":"",
+"abi":"",
+"method":"",
+"params":null,
+"time":1528409587556,
+"signature":
+"4264dea5973016e917a3aa0d92865b63b8e6404d50fb864717430acfc718c58704e1e146c0e5fcdce02ff98e96303b2a84375bf1de68ce9c452cd4454d87d1e800",
+"hertz":0,
+"fromName":"",
+"toName":""}' 
+'http://10.0.1.2:1975/v1/transactions'
 
 #### Example response
 ```javascript
