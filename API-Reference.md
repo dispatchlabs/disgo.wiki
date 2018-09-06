@@ -5,7 +5,7 @@ Disgo uses conventional HTTP response codes to indicate the success or failure o
 
 #### Status and Error Codes
 | Status Code.          | Summary                         | 
-| --------------------- |:-------------------------------:| 
+| ---------------------------- |:-------------------------------:| 
 | 200 - OK                |Everything worked as expected. |
 | 400 - Bad Request       |The request was unacceptable, often due to missing a required parameter. |
 | 401 - Unauthorized      |No valid API key provided. |
