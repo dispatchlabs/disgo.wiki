@@ -1,4 +1,4 @@
-###Check out our Postman Collection
+### Check out our Postman Collection
 [Postman API Documentation](https://documenter.getpostman.com/view/5216580/RWaGT9dB)
 
 The Disgo API is a modern HTTP interface that follows the REST architecture with a JSON format. Our API has predictable, resource-oriented URLs, and uses HTTP response codes to indicate API errors. We use built-in HTTP features, like HTTP authentication and HTTP verbs, which are understood by off-the-shelf HTTP clients. We support cross-origin resource sharing, allowing you to interact securely with our API from a client-side web application. [JSON](http://www.json.org) is returned by all API responses, including errors, although our API libraries convert responses to appropriate language-specific objects.
