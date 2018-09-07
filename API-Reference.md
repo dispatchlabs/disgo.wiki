@@ -22,23 +22,15 @@ Disgo uses conventional HTTP response codes to indicate the success or failure o
 | Request | Description |
 | --------- |:------- |
 | [ListDelegates](#Delegates) | List delegates |
-| [SubscribeDelegate](#Subscribe) | Subscribe to a delegate |
-| [UnsubscribeDelegate](#Unsubscribe) | Unsubscribe to a delegate |
-| [ListAccounts](#Accounts) | List accounts |
-| [GetAccount](#AccountDetail) | Get account details |
 | [ListTransactions](#Transactions) | List all transactions|
 | [ListTransactionsToAddress](#TransactionsFrom) | List transactions from an address|
 | [ListTransactionsFromAddress](#TransactionsTo) | List transactions to an address|
-| [NewTransaction](#Transaction) | Add a new transaction |
-| [GetStatus](#Receipt) | Get transaction status |
+| [GetTransactionsFromHash](#GetTransaction) | Get transaction by hash|
+| [NewTransaction](#Transaction) | Send a hashed transaction |
+| [GetAccount](#AccountDetail) | Get account details |
 | [ListArtifacts](#Artifacts) | Run a query for artifacts |
 | [GetArtifact](#GetArtifact) | Get an artifact by it's hash |
 | [NewArtifact](#NewArtifact) | Add a new artifact |
-| [Page](#Page) | Get the Page |
-| [GetPage](#GetPage) | Get a Page by it's hash |
-| [GetQueue](#GetQueue) | Get the Queue |
-| [ListGossip](#ListGossip) | List all the Gossip |
-| [GetGossip](#GetGossip) | Get a Gossip |
 
 
 <a name="Delegates"></a>
