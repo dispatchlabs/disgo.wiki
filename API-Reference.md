@@ -27,11 +27,7 @@ Disgo uses conventional HTTP response codes to indicate the success or failure o
 | [ListTransactionsFromAddress](#TransactionsTo) | List transactions to an address|
 | [GetTransactionsFromHash](#GetTransaction) | Get transaction by hash|
 | [NewTransaction](#Transaction) | Send a hashed transaction |
-| [GetAccount](#AccountDetail) | Get account details |
-| [ListArtifacts](#Artifacts) | Run a query for artifacts |
-| [GetArtifact](#GetArtifact) | Get an artifact by it's hash |
-| [NewArtifact](#NewArtifact) | Add a new artifact |
-
+| [GetAccount](#Account) | Get account details for an address |
 
 <a name="Delegates"></a>
 ### List Delegates
@@ -61,89 +57,6 @@ curl 'http://seed.dispatchlabs.io:1975/v1/delegates'
         },
     ..... ],
     "created": "2018-09-05T22:30:28.845499275Z"
-}
-```
-
-
-<a name="Accounts"></a>
-### List Accounts
-This endpoint returns a list of all accounts on the Dispatch network. 
-
-#### Example request
-```shell
-curl 'http://35.185.224.243:1975/v1/accounts'
-```
-
-#### Example response
-```shell
-{
-    "status": "Ok",
-    "humanReadableStatus": "Ok",
-    "data": [
-        {
-            "address": "276856c5a7b46e2ad8652da146127cc6e1b183c1",
-            "name": "Colin-Lowenberg",
-            "balance": 1000,
-            "updated": "2018-08-29T18:49:17.32249325Z",
-            "created": "2018-08-29T18:48:29.648461696Z",
-            "nonce": 0
-        },...{}],
-    "created": "2018-09-05T23:51:03.907947185Z"
-}
-```
-
-<a name="AccountDetail"></a>
-### Get Account details
-This endpoint retrieves the detailed account information and balance of an address. 
-
-#### Example request
-```shell
-curl 'http://35.185.224.243:1975/v1/accounts/2674ad19f8472a953b4b9eebf53e9fce4e9bf718'
-```
-
-#### Example response
-```shell
-{
-    "status": "Ok",
-    "humanReadableStatus": "Ok",
-    "data": {
-        "address": "2674ad19f8472a953b4b9eebf53e9fce4e9bf718",
-        "name": "",
-        "balance": 0,
-        "transactionHash": "c0f53ec38a6dc04a632d45aa570cb77903ef1d302f547e4583bb7313400fda1a",
-        "updated": "2018-08-28T21:20:41.192534758Z",
-        "created": "2018-08-28T21:20:29.358826557Z",
-        "nonce": 0
-    },
-    "created": "2018-09-05T23:57:13.958756313Z"
-}
-```
-
-
-<a name="Artifacts"></a>
-### Get Artifacts
-This endpoint retrieves the detailed account information and balance of an address. 
-
-#### Example request
-```shell
-curl 'http://35.185.224.243:1975/v1/accounts/2674ad19f8472a953b4b9eebf53e9fce4e9bf718'
-```
-
-#### Example response
-```shell
-{
-    "status": "Ok",
-    "humanReadableStatus": "Ok",
-    "data": {
-        "address": "2674ad19f8472a953b4b9eebf53e9fce4e9bf718",
-        "name": "",
-        "balance": 0,
-        "transactionHash": "c0f53ec38a6dc04a632d45aa570cb77903ef1d302f547e4583bb7313400fda1a",
-        "updated": "2018-08-28T21:20:41.192534758Z",
-        "created": "2018-08-28T21:20:29.358826557Z",
-        "nonce": 0
-    },
-    "created": "2018-09-05T23:57:13.958756313Z"
 }
 ```
 
@@ -211,7 +124,7 @@ Call to retrieve all transactions filtered using from parameter (or to).
 
 #### Example request
 ```shell
-curl 'http://35.185.224.243:1975/v1/transactions/from/6b728eb24434d31a3e7153f64da0a039bff307e4'
+curl 'http://35.185.224.243:1975/v1/transactions/from/{{address}}'
 ```
 
 #### Example response
@@ -264,7 +177,7 @@ Call to retrieve all transactions filtered using from parameter (or to).
 
 #### Example request
 ```shell
-curl 'http://35.185.224.243:1975/v1/transactions/from/6b728eb24434d31a3e7153f64da0a039bff307e4'
+curl 'http://35.185.224.243:1975/v1/transactions/to/{{address}}'
 ```
 
 #### Example response
@@ -304,25 +217,49 @@ curl 'http://35.185.224.243:1975/v1/transactions/from/6b728eb24434d31a3e7153f64d
 }
 ```
 
-<a name="Receipt"></a>
-### Check the status of a transaction
-To check on the status of your transaction, make an API request to a delegate with the id of the receipt that you received.
+<a name="GetTransaction"></a>
+### Retrieving all transactions sent from an address.
+Call to retrieve a single transactions using the transaction hash.
 
 #### Example request
-```shell 
-curl 'http://35.185.224.243:1975/v1/receipts/c513abbc689060a5e1822bfd25bbf7c6c191ec447604421c096898008e072cf6'
+```shell
+curl 'http://35.185.224.243:1975/v1/transactions/{{hash}}'
 ```
+
 #### Example response
-```shell 
+```shell
 {
     "status": "Ok",
     "humanReadableStatus": "Ok",
-    "data": {
-        "transactionHash": "c513abbc689060a5e1822bfd25bbf7c6c191ec447604421c096898008e072cf6",
-        "status": "Ok",
-        "created": "2018-08-29T07:33:58.503348352Z"
-    },
-    "created": "2018-09-06T00:16:37.846800891Z"
+    "data": [
+          {
+            "hash": "ebd595cfb1e8631ca5082f536def1936137294ba8156d2f277f183066cb23f00",
+            "type": 0,
+            "from": "3ed25f42484d517cdfc72cafb7ebc9e8baa52c2c",
+            "to": "6b728eb24434d31a3e7153f64da0a039bff307e4",
+            "value": 10000,
+            "abi": "{}",
+            "time": 1535498223380,
+            "signature": "ac28060ac2dc0dfeb02a98a5232fb1b3ce8f35b5e9451a45d3f12b71761b50105ac4fba14b1c0dd21e5e1000edfc721767bf2233571db0185706fd8f83a4be3e00",
+            "hertz": 0,
+            "receipt": {
+                "transactionHash": "ebd595cfb1e8631ca5082f536def1936137294ba8156d2f277f183066cb23f00",
+                "status": "Ok",
+                "created": "2018-08-28T23:17:08.548951261Z"
+            },
+            "gossip": [
+                {
+                    "hash": "f3656df55eecc1c7b2ae07a5e4c599d84c855813c6f40942f058705006f02827",
+                    "address": "61f93e079669e5f0845bad36c77fdf29446c7f6d",
+                    "transactionHash": "ebd595cfb1e8631ca5082f536def1936137294ba8156d2f277f183066cb23f00",
+                    "time": 1535498223536,
+                    "signature": "c6289954cbb1b003b48eac6832a0ad265c721c0918b2bf3690f8cd4876377c0911fa80b60d605db9af7f0778a189558f0bf6f6fac0f7d665fc72faf8a2d783a200"
+                },... {}
+            ],
+            "fromName": "Dispatch Labs"
+        }
+    ],
+    "created": "2018-09-06T00:14:51.938422497Z"
 }
 ```
 
@@ -332,36 +269,19 @@ This endpoint will allow you to send a transaction using the hash of the transac
 #### Example request
 ```shell
 curl -X POST -d '{
-        "hash": "c513abbc689060a5e1822bfd25bbf7c6c191ec447604421c096898008e072cf6",
+        "hash": "{{hash}}",
         "type": 0,
-        "from": "e0f7c6c1bf81d79acf190333ee97994f0220d84b",
-        "to": "6b728eb24434d31a3e7153f64da0a039bff307e4",
+        "from": "{{fromAddress}}",
+        "to": "{{toAddress}}",
         "value": 5,
         "abi": "{}",
-        "time": 1535528033231,
-        "signature": "bdeff3f60f1b8e3ca80b3aed33081ccc64f0b601fd874bc34de2be87e4f0da402041c08455cf38c27bc2dfbf1d69450b3fb00fb9773e1d4b87b0365d458d452a00",
+        "time": {{hash}},
+        "signature": "{{signature}}",
         "hertz": 0,
         "fromName":"",
         "toName":""
 }' 'http://35.185.224.243:1975/v1/transactions'
 ```
-curl -X POST -d '{
-"hash":"419fdf66583316a14fb98a60888a0e70972dc0437f8e9c18b355495b00e73507",
-"type":0,
-"from":"3ed25f42484d517cdfc72cafb7ebc9e8baa52c2c",
-"to":"d70613f93152c84050e7826c4e2b0cc02c1c3b99",
-"value":999,
-"code":"",
-"abi":"",
-"method":"",
-"params":null,
-"time":1528409587556,
-"signature":
-"4264dea5973016e917a3aa0d92865b63b8e6404d50fb864717430acfc718c58704e1e146c0e5fcdce02ff98e96303b2a84375bf1de68ce9c452cd4454d87d1e800",
-"hertz":0,
-"fromName":"",
-"toName":""}' 
-'http://10.0.1.2:1975/v1/transactions'
 
 #### Example response
 ```javascript
@@ -369,3 +289,31 @@ curl -X POST -d '{
 	{"id":"480fd9bc-4962-4e98-825e-387e5ea83c14","type":"NewTransaction","status":"Pending","created":"2018-06-26T21:22:46.229254106Z"}
 }
 ```
+
+<a name="Account"></a>
+### Get Account details
+This endpoint retrieves the detailed account information and balance of an address. 
+
+#### Example request
+```shell
+curl 'http://35.185.224.243:1975/v1/accounts/{{address}}'
+```
+
+#### Example response
+```shell
+{
+    "status": "Ok",
+    "humanReadableStatus": "Ok",
+    "data": {
+        "address": "2674ad19f8472a953b4b9eebf53e9fce4e9bf718",
+        "name": "",
+        "balance": 0,
+        "transactionHash": "c0f53ec38a6dc04a632d45aa570cb77903ef1d302f547e4583bb7313400fda1a",
+        "updated": "2018-08-28T21:20:41.192534758Z",
+        "created": "2018-08-28T21:20:29.358826557Z",
+        "nonce": 0
+    },
+    "created": "2018-09-05T23:57:13.958756313Z"
+}
+```
+
