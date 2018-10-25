@@ -1,5 +1,3 @@
-<img src="https://www.dispatchlabs.io/images/svg/dispatch_logo_b.svg" width="500">
-
 # Table of contents
 
  - [Overview](#overview)
