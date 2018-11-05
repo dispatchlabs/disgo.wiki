@@ -14,3 +14,21 @@ The config file itself contains quite a few fields that lets you do things like 
 * isBookkeeper - (true/false) Defaults to true. Determines if your node executes transactions it receives or if they wait for a receipt/result  from a Bookkeeper.
 * useQuantumEntropy - (true/false) Added to be forward compatible with planned quantum functionality.
 * genesis Transaction - Used by delegates to define a deterministic balance with which to start the ledger.
+
+#### Rate Limiting
+
+Disgo uses traffic volume to determine how long Hertz spent to perform a transaction is locked up. The range goes from 1 second to 24 hours. It is possible to configure the rate limits for testing purposes. The defaults are
+
+```json
+   "rateLimits": {
+      "epochTime": 1538352000000000000,
+      "numWindows": 240,
+      "txPerMinute": 600,
+      "avgHzPerTxn": 13162215217
+   }
+```
+
+* epochTime is the size of each window where traffic is measured. The default is one minute in nanoseconds. For reference, one second is 1000000000 nanoseconds.
+* numWindows are the number of windows considered when determining which direction traffic is headed. It is defaulted to 4 hours of 1 minute windows.
+
+There is a base Hertz value below which the time that Hertz is locked up will remain 1 second. To determine this value we use the formula: *txPerMinute * avgHzPerTxn*.
