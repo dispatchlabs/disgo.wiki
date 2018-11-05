@@ -12,6 +12,7 @@
      - [Dev Box](#dev_box)
      - [As Service with Docker](#docker)
      - [As A Stand-Alone Service](#run_service)
+     - [Configuration](#configuration)
  - [Develop](#develop)
    - [protoc](#protoc)
    - [Development tools](#development_tools) 
@@ -41,6 +42,29 @@ The best place to begin with understanding Dispatch is [the whitepaper](https://
 	
 - Dispatch handles lots data.
 	> Most business logic involves data too big to fit in a shared ledger. We extend the functionality of Ethereum smart-contracts to support accessing big off-chain data we call *artifacts*
+
+<a name="configuration"></a>
+### Configuration
+
+Disgo's configuration is accessible from config/config.json. If is possible to set the local node's ports for HTTP access and the API port.
+
+#### Rate Limiting
+
+Disgo uses traffic volume to determine how long Hertz spent to perform a transaction is locked up. The range goes from 1 second to 24 hours. It is possible to configure the rate limits for testing purposes. The defaults are
+
+```json
+   "rateLimits": {
+      "epochTime": 1538352000000000000,
+      "numWindows": 240,
+      "txPerMinute": 600,
+      "avgHzPerTxn": 13162215217
+   }
+```
+
+* epochTime is the size of each window where traffic is measured. The default is one minute in nanoseconds. For reference, one second is 1000000000 nanoseconds.
+* numWindows are the number of windows considered when determining which direction traffic is headed. It is defaulted to 4 hours of 1 minute windows.
+
+There is a base Hertz value below which the time that Hertz is locked up will remain 1 second. To determine this value we use the formula: *txPerMinute * avgHzPerTxn*.
 
 <a name="development"></a>
 ## Development
