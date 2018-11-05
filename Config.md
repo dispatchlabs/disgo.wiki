@@ -13,7 +13,6 @@ The config file itself contains quite a few fields that lets you do things like 
 * seedEndpoints - Defaults to 1973. Change to connect to a different port on the seed node of the network.
 * isBookkeeper - (true/false) Defaults to true. Determines if your node executes transactions it receives or if they wait for a receipt/result  from a Bookkeeper.
 * useQuantumEntropy - (true/false) Added to be forward compatible with planned quantum functionality.
-* genesis Transaction - Used by delegates to define a deterministic balance with which to start the ledger.
 
 #### Rate Limiting
 
