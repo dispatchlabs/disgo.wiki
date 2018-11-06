@@ -16,18 +16,21 @@ The config file itself contains quite a few fields that lets you do things like 
 
 #### Rate Limiting
 
-Disgo uses traffic volume to determine how long Hertz spent to perform a transaction is locked up. The range goes from 1 second to 24 hours. It is possible to configure the rate limits for testing purposes. The defaults are
+Disgo uses traffic volume to determine how long Hertz spent to perform a transaction is held. The range defaults from 1 second to 24 hours. It is possible to configure the rate limits for testing purposes. The defaults are
 
 ```json
    "rateLimits": {
       "epochTime": 1538352000000000000,
       "numWindows": 240,
       "txPerMinute": 600,
-      "avgHzPerTxn": 13162215217
+      "avgHzPerTxn": 13162215217,
+      "minTTL": 1000000000,
+      "maxTTL": 86400000000000
    }
 ```
 
 * epochTime is the size of each window where traffic is measured. The default is one minute in nanoseconds. For reference, one second is 1000000000 nanoseconds.
 * numWindows are the number of windows considered when determining which direction traffic is headed. It is defaulted to 4 hours of 1 minute windows.
-
-There is a base Hertz value below which the time that Hertz is locked up will remain 1 second. To determine this value we use the formula: *txPerMinute * avgHzPerTxn*.
+* There is a base Hertz value below which the time that Hertz is held is minTTL. To determine this value we use the formula: *txPerMinute * avgHzPerTxn*.
+* minTTL is the minimum time Hertz will be held after a transaction. It is set to one second in nanoseconds
+* maxTTL is the maximum time Hertz will be held after a transaction. It is set to 24 hours in nanosecond
