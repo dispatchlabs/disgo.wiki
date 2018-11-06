@@ -29,7 +29,7 @@ Disgo uses traffic volume to determine how long Hertz spent to perform a transac
    }
 ```
 
-* epochTime is the size of each window where traffic is measured. The default is one minute in nanoseconds. For reference, one second is 1000000000 nanoseconds.
+* epochTime is the number of minute (in nanoseconds) since January 1st 1970 Midnight. For reference, one second is 1000000000 nanoseconds.
 * numWindows are the number of windows considered when determining which direction traffic is headed. It is defaulted to 4 hours of 1 minute windows.
 * There is a base Hertz value below which the time that Hertz is held is minTTL. To determine this value we use the formula: *txPerMinute * avgHzPerTxn*.
 * minTTL is the minimum time Hertz will be held after a transaction. It is set to one second in nanoseconds
