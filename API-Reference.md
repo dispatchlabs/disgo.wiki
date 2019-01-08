@@ -65,25 +65,26 @@ curl 'http://seed.dispatchlabs.io:1975/v1/delegates'
 
 <a name="Transaction"></a>
 ### Transactions
-This is an object representing your Disgo transfer of tokens, deployment of smart contract, and smart contract execution. These are 3 types of transactions, respectively 0, 1, and 2. Type 0 is a token transfer. Type 1 is deploying a smart contract. Type 2 is executing a smart contract. 
+This is an object representing your Disgo transfer of tokens, deployment of smart contract, and smart contract execution. These are currently 4 transactions types,  0, 1, 2, and 3. Type 0 is a token transfer. Type 1 is deploying a smart contract. Type 2 is executing a smart contract. Type 3 is reserved for transactions that push an update command to the delegates.
+
+Note that Type 3 is currenty required to be signed by the genesis account. In the future, this TX will be reuqired to be signed by all of the delegates.
+
 
 #### The transaction object
-| Attribute | Type    | Description                                | Optional | Example |
+| Attribute | Type    | Description                                | Used by types | Example |
 | --------- |:------- |:----------------------------------------   |:--------:|:--------|
-| hash      |string   | SHA3 hash of the object                    | NO       | "603378477301a29..." |
-| type      |number   | The type of the transaction                | NO       | 0 |
-| from      |string   | Address of from where the tokens came from | NO       | "7777f2b40aa..."|
-| to        |string   | Address of where to transfer the tokens    | YES      | "c296220327589..."|
-| value     |number   | Number of tokens to transfer               | YES      | 999 |
-| code      |string   | Smart contract deployment code             | YES      | "608060405234..."|
-| abi       |string   | Smart contract guide                       | YES      | "5b7b0a202..." |
-| method    |string   | Name of Method being called                | YES      | "getVar5" |
-| params    |JSON array| Parameters for Method                     | YES      | ["5555"] , or []|
-| time      |string   | Time of the transfer formatted in [ISO 1806](https://en.wikipedia.org/wiki/ISO_8601) |NO| 1528923572369|
-| Signature |string   | Hash owner's signature                     | NO       | "7b60acd9e8f972..." |
-| hertz     |number   | Amount of bandwidth to use                 | YES      | 0 |
-| fromName  |string   | From account nickname                      | YES      | "" |
-| toName    |string   | To account nickname                        | YES      | "" |
+| hash      |string   | SHA3 hash of the object                    | All       | "603378477301a29..." |
+| type      |number   | The type of the transaction                | All       | 0 |
+| from      |string   | Address of from where the tokens came from | Optional       | "7777f2b40aa..."|
+| to        |string   | Address of where to the the transaction will go    | 0,1,2      | "c296220327589..."|
+| value     |string   | Number of tokens to transfer               | 0,1,2      | 999 |
+| code      |string   | Smart contract deployment code             | 1      | "608060405234..."|
+| abi       |string   | Smart contract guide                       | 1      | "5b7b0a202..." |
+| method    |string   | Name of Method being called                | 2      | "getVar5" |
+| params    |stringified JSON  array| Parameters for Method (For Type 3: Version number of the update) | 2,3      | ["5555"] , or []|
+| time      |string   | Time of the transfer formatted in [ISO 1806](https://en.wikipedia.org/wiki/ISO_8601) |All| 1528923572369|
+| Signature |string   | Hash owner's signature                     | All       | "7b60acd9e8f972..." |
+| hertz     |string   | Amount of bandwidth to use                 | Optional      | 0 |
 
 <a name="Transactions"></a>
 ### Get all transactions
